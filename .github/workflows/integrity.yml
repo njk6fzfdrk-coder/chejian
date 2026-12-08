@@ -1,0 +1,41 @@
+name: Repository integrity
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: repository-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read candidate files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify staged bytes and screen sensitive text
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            git show "$BASE_SHA:.github/workflows/check_integrity.py" > "$RUNNER_TEMP/check_integrity.py"
+            python3 "$RUNNER_TEMP/check_integrity.py"
+          else
+            python3 .github/workflows/check_integrity.py
+          fi
+
+      - name: Check protected paths on implementation branches
+        if: startsWith(github.head_ref, 'codex/') || (github.event_name == 'push' && startsWith(github.ref_name, 'codex/'))
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || 'refs/remotes/origin/main' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ! git diff --quiet "$BASE_REF...$HEAD_SHA" -- '00_正式依据/' '.github/' 'verification/'; then
+            echo 'Implementation branches must leave the baselines, workflow configuration and independent exams to their maintainers.'
+            exit 1
+          fi
