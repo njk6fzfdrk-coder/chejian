@@ -1,0 +1,157 @@
+{
+  "schema": "chejian.b0-001.exam-hooks/1",
+  "workdir": "system",
+  "commands": {
+    "prepare": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "prepare"
+    ],
+    "init": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "init",
+      "{ns}"
+    ],
+    "up": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "up",
+      "{ns}"
+    ],
+    "down": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "down",
+      "{ns}"
+    ],
+    "reset": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "reset",
+      "{ns}"
+    ],
+    "backup": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "backup",
+      "{ns}",
+      "{file}"
+    ],
+    "restore": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "restore",
+      "{file}",
+      "{ns}"
+    ],
+    "test": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "test",
+      "{ns}"
+    ],
+    "file_put": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "file_put",
+      "{ns}",
+      "{file}"
+    ],
+    "file_get": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "file_get",
+      "{ns}",
+      "{ref}",
+      "{out}"
+    ],
+    "record_put": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "record_put",
+      "{ns}",
+      "{file}"
+    ],
+    "record_get": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "record_get",
+      "{ns}",
+      "{id}"
+    ],
+    "job_submit": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "job_submit",
+      "{ns}",
+      "{kind}",
+      "{key}",
+      "{params}"
+    ],
+    "job_get": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "job_get",
+      "{ns}",
+      "{id}"
+    ],
+    "ext_discover": [
+      "python3",
+      "infrastructure/b0/b0.py",
+      "ext_discover",
+      "{dir}"
+    ]
+  },
+  "runtime": {
+    "engine": "docker-compose",
+    "project": "b0-{ns}",
+    "compose_files": [
+      "infrastructure/b0/compose.yaml"
+    ]
+  },
+  "services": {
+    "api": "api",
+    "worker": "worker",
+    "db": "db"
+  },
+  "endpoints": {
+    "health": "http://api:3000/api/health",
+    "status_page": "http://api:3000/"
+  },
+  "observe": {
+    "db_user": "b0",
+    "database": "b0",
+    "side_effects_table": "b0.side_effects",
+    "bookkeeping_tables": [
+      "b0.worker_heartbeat",
+      "pgboss.*"
+    ],
+    "file_volumes": [
+      "b0-{ns}_files"
+    ]
+  },
+  "jobs": {
+    "max_attempts": 3,
+    "active_timeout_s": 12,
+    "retry_delay_s": 2,
+    "redelivery_effects": "duplicate",
+    "same_key_submit": "separate"
+  },
+  "test_mutation": {
+    "file": "tests/b0/expectations.json",
+    "pointer": "/file_sha256"
+  },
+  "ext": {
+    "root": "tests/b0/extensions",
+    "sample_dir": "tests/b0/extensions/sample-synthetic",
+    "manifest": "extension.json",
+    "id_pointer": "/id"
+  },
+  "synthetic_env": [
+    "POSTGRES_USER",
+    "POSTGRES_DB",
+    "POSTGRES_PASSWORD",
+    "DATABASE_URL"
+  ]
+}
