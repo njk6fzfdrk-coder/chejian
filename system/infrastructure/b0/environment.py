@@ -88,7 +88,8 @@ class Project:
         return STATE / (self.ns + ".used")
 
     def exec(self, service, *args, **kwargs):
-        return self.compose("exec", "-T", service, *args, **kwargs)
+        interactive = "true" if kwargs.get("data") is not None else "false"
+        return self.compose("exec", "-T", "--interactive=" + interactive, service, *args, **kwargs)
 
     def helper(self, *args, **kwargs):
         return self.compose("run", "--rm", "--no-deps", "--pull", "never", "-T", "api", *args, **kwargs)
@@ -120,7 +121,8 @@ class Project:
                          "-c", statement).stdout.decode().strip()
 
     def http(self, method, route, data=None, check=True):
-        return self.exec("api", "node", "infrastructure/b0/client.mjs", method, route, data=data, check=check)
+        return self.exec("api", "node", "infrastructure/b0/client.mjs", method, route, str(len(data or b"")),
+                         data=data, check=check, timeout=14)
 
     def get(self, name, item):
         return self.http("GET", "/api/" + name + "/" + quote(item, safe="")).stdout
@@ -135,4 +137,9 @@ class Project:
         def all_up():
             info = self.health()
             return info if all(info[key]["ok"] for key in ("db", "queue", "worker")) else None
-        return wait_for(all_up, 120, "services did not become healthy")
+        try:
+            return wait_for(all_up, 100, "services did not become healthy")
+        except RuntimeError as exc:
+            states = self.compose("ps", "-a", "--format", "{{.Service}} {{.State}}", check=False, timeout=10)
+            logs = self.compose("logs", "--no-color", "--tail=6", "api", "worker", check=False, timeout=10)
+            raise RuntimeError(f"{exc}\n{states.stdout.decode()}\n{logs.stdout.decode()[-2200:]}") from exc

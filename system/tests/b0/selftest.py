@@ -15,7 +15,9 @@ SYSTEM = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SYSTEM / "infrastructure/b0"))
 from environment import Project, run, wait_for
 from b0 import page_snapshot
-from backup import digest, import_contents, read_snapshot
+from backup import digest, restore
+from network_controls import verify_networks
+from restore_target import RestoreTarget
 
 TESTS = SYSTEM / "tests/b0"
 CLI = SYSTEM / "infrastructure/b0/b0.py"
@@ -89,24 +91,28 @@ def test_storage(p, work, prefix):
         require(hook("reset", invalid, check=False).returncode != 0, "unsafe target accepted")
     require(p.objects() == before, "invalid reset changed project objects")
 
-    # The fixed cloud test hook owns one Docker project. Rehearse the very same
-    # restore into a never-used database and empty file directory within that project.
-    db = "restore_" + secrets.token_hex(6)
-    directory = "/b0-files/.b0-" + db
-    p.sql("CREATE DATABASE " + db)
+    # The caller owns exactly one Compose project. Use a second internal network,
+    # new physical volumes and new service processes, all labelled with that owner.
+    target = RestoreTarget(p, work)
     try:
-        p.exec("api", "mkdir", directory)
-        import_contents(p, read_snapshot(archive), db, directory)
-        saved = p.sql("SELECT body FROM b0.records WHERE id='" + rid + "'", db)
-        require(json.loads(saved) == record, "restored database mismatch")
-        actual = p.exec("api", "sha256sum", directory + "/" + file["ref"]).stdout.decode().split()[0]
-        require(actual == file["sha256"], "restored file mismatch")
+        restore(target, archive)
+        target.start_readers()
+        saved = json.loads(target.get("records", rid))
+        require(saved == record, "record mismatch through restored API")
+        actual = digest(target.get("files", file["ref"]))
+        require(actual == file["sha256"], "file mismatch through restored API")
+        require(target.sql("SELECT count(*) FROM b0.records WHERE id='" + rid + "'") == "1",
+                "restored record missing in fresh database")
+        only_new = target.post("records", json.dumps({"fresh_target_only": prefix}).encode())["id"]
+        require(p.sql("SELECT count(*) FROM b0.records WHERE id='" + only_new + "'") == "0",
+                "write in restored target reached source")
         note("restore", archive_sha256=digest(archive.read_bytes()), archive_bytes=archive.stat().st_size,
-             target_database=db, restored_bytes_sha256=actual, occupied_target_rc=refused.returncode,
-             invalid_reset_rejections=5, baseline_objects_preserved=True)
+             target_namespace=target.ns, fresh_named_volumes=2, restored_bytes_sha256=actual,
+             target_only_record_absent_from_source=True, occupied_target_rc=refused.returncode,
+             invalid_reset_rejections=5)
     finally:
-        p.exec("api", "rm", "-rf", "--", directory)
-        p.sql("DROP DATABASE " + db)
+        target.reset()
+    require(p.objects() == before, "rehearsal changed source objects")
     check_readback()
 
 
@@ -239,23 +245,24 @@ def inspect_project(p):
 def main():
     p = Project(sys.argv[1])
     expected = json.loads((TESTS / "expectations.json").read_bytes())
-    smoke(p, expected)
     if len(sys.argv) > 2 and sys.argv[2] == "smoke":
+        control = json.loads(Path(sys.argv[3]).read_bytes()) if len(sys.argv) > 3 else expected
+        smoke(p, control)
         return
+    smoke(p, expected)
     started = time.monotonic()
     inspect_project(p)
+    note("network_controls", **verify_networks(p))
     with tempfile.TemporaryDirectory(prefix="b0-dev-") as wd:
         prefix = "dev-" + secrets.token_hex(6)
         test_storage(p, Path(wd), prefix)
         test_jobs(p, Path(wd), prefix)
         test_extensions(p)
-    altered = dict(expected, file_sha256=expected["file_sha256"] + "-changed")
-    try:
-        smoke(p, altered)
-    except RuntimeError as exc:
-        require(str(exc) == "known-byte checksum mismatch", "unexpected mutation failure")
-    else:
-        raise RuntimeError("changed expectation did not fail")
+        altered = Path(wd) / "altered-expectation.json"
+        altered.write_text(json.dumps(dict(expected, file_sha256=expected["file_sha256"] + "-changed")))
+        mutation = run([sys.executable, str(Path(__file__).resolve()), p.ns, "smoke", str(altered)], check=False)
+        require(mutation.returncode != 0 and b"known-byte checksum mismatch" in mutation.stderr,
+                "changed expectation did not produce the expected test failure")
     p.compose("stop", "--timeout", "6", "db")
     try:
         negative = run([sys.executable, str(Path(__file__).resolve()), p.ns, "smoke"], check=False)
@@ -263,7 +270,7 @@ def main():
     finally:
         p.compose("start", "db")
     smoke(p, expected)
-    note("regression", changed_expectation_rejected=True, db_stopped_rc=negative.returncode,
+    note("regression", mutated_expectation_rc=mutation.returncode, db_stopped_rc=negative.returncode,
          restored_expected_and_db_rc=0, seconds=round(time.monotonic()-started, 2))
 
 

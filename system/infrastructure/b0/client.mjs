@@ -1,7 +1,16 @@
 // This client runs inside the API container and uses the same HTTP routes as a browser.
-const [method, route] = process.argv.slice(2)
+const [method, route, sizeText] = process.argv.slice(2)
+const size = Number(sizeText)
 const chunks = []
-for await (const part of process.stdin) chunks.push(part)
+let received = 0
+if (method === 'POST' && size > 0) {
+  for await (const part of process.stdin) {
+    chunks.push(part)
+    received += part.length
+    if (received >= size) break
+  }
+}
+if (received !== size) throw new Error('incomplete HTTP request body')
 const url = new URL(route, 'http://127.0.0.1:3000')
 if (url.origin !== 'http://127.0.0.1:3000') throw new Error('local requests only')
 const response = await fetch(url, {
