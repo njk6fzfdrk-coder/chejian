@@ -1,7 +1,9 @@
 name: B0-001 isolated cloud runner
 
-# Do not publish/ready this candidate or dispatch a run until the owner has
-# confirmed the account's included compute/storage and a zero-overage stop.
+# Owner removed the account-balance precheck in PR #9 comment 7544335109.
+# Bound usage by job timeouts, serial concurrency and no automatic retries.
+# If allowance is exhausted, platform refuses a run or new paid resources are
+# needed, stop and report; the owner handles top-ups. Actual billing is unknown.
 # This file does not replace repository-integrity or change billing settings.
 on:
   pull_request:
@@ -36,11 +38,6 @@ on:
         description: 'cc registered runtime script SHA-256'
         required: true
         type: string
-      zero_cost_confirmed:
-        description: 'Owner has confirmed remaining allowance and hard zero-overage stop'
-        required: true
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -95,8 +92,7 @@ jobs:
        github.event.pull_request.draft == false &&
        github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.head.ref == 'codex/b0-001') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-       inputs.zero_cost_confirmed == true)
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

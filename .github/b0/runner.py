@@ -93,14 +93,21 @@ def clean_environment():
             "B0_CANARY_" + secrets.token_hex(8).upper(): secrets.token_hex(16)}
 
 
+def prepare_command(argv):
+    # Dependency preparation may use the network, but not setuid elevation.
+    require(os.getuid() != 0, "runner user must not be root")
+    return ["setpriv", "--no-new-privs", "--", *argv]
+
+
 def offline_command(argv, env):
     # unshare needs host privilege; drop back to the original runner user
-    # BEFORE executing any delivery command. Only the wrapper uses sudo.
+    # and block new privileges BEFORE executing any delivery command.
+    # The wrapper, not the delivery command, uses sudo.
     # The Docker daemon is outside this netns: container internal networks,
     # independent network/daemon-event observations and T5 are still required.
     require(os.getuid() != 0, "runner user must not be root")
     return ["sudo", "-n", "unshare", "--net", "--", "/bin/bash", "-ceu",
-            'ip link set lo up; exec setpriv --reuid "$1" --regid "$2" --init-groups -- "${@:3}"',
+            'ip link set lo up; exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs -- "${@:3}"',
             "b0-netns", str(os.getuid()), str(os.getgid()), "/usr/bin/env", "-i",
             *[f"{k}={v}" for k, v in env.items()], *argv]
 
@@ -137,7 +144,7 @@ class HookSession:
             if check:
                 require(actual.returncode == 0, f"{name} failed")
             return actual
-        actual = call(cmd, cwd=self.workdir, env=env, timeout=TIMEOUT[name],
+        actual = call(prepare_command(cmd), cwd=self.workdir, env=env, timeout=TIMEOUT[name],
                       log=self.evidence / "hooks.jsonl", check=check)
         self.prepared = actual.returncode == 0
         return actual
@@ -151,11 +158,21 @@ def probe(evidence):
     run("uname", "-m")
     run("docker", "version")
     run("docker", "compose", "version")
-    # Actual proof that commands in a new netns can reach the local Docker socket.
+    # Exercise the exact prepare and offline wrappers in a clean environment.
+    # The negative control must run inside a working wrapper, not merely fail
+    # because the wrapper itself failed to start.
     env = clean_environment()
-    cmd = offline_command(["/bin/sh", "-ceu", 'test -z "$(ip route show default)"; docker version'], env)
-    r = call(cmd, env={"PATH": SAFE_PATH}, timeout=30)
-    event_log(log, {"test": "unshare-no-default-route-and-docker-socket", "rc": r.returncode,
+    privilege_test = ('grep -Eq "^NoNewPrivs:[[:space:]]+1$" /proc/self/status; '
+                      'command -v sudo >/dev/null; '
+                      'if sudo -n true; then exit 22; fi; echo expected-sudo-denial; '
+                      'docker version; docker compose version; docker buildx version')
+    r = call(prepare_command(["/bin/sh", "-ceu", privilege_test]), env=env, timeout=45)
+    event_log(log, {"test": "prepare-no-new-privileges-and-clean-docker-tools", "rc": r.returncode,
+                    "stdout": r.stdout, "stderr": r.stderr})
+    cmd = offline_command(["/bin/sh", "-ceu",
+                           'test -z "$(ip route show default)"; ' + privilege_test], env)
+    r = call(cmd, env={"PATH": SAFE_PATH}, timeout=45)
+    event_log(log, {"test": "unshare-no-default-route-no-new-privileges-and-clean-docker-tools", "rc": r.returncode,
                     "stdout": r.stdout, "stderr": r.stderr})
     # Public probe image only. Resolve one tag to its digest before use.
     run("docker", "pull", "busybox:1.37.0", timeout=120)
@@ -182,6 +199,14 @@ def probe(evidence):
             run("docker", "run", "--rm", "--network", inner, img, "sh", "-ceu",
                 'if wget -q -T 3 -O /dev/null "$1"; then exit 21; fi; echo expected-denial',
                 "probe", f"http://{addr}:8080/")
+        # DNS positive/negative pair using a reserved example domain, never
+        # a business endpoint. A missing applet cannot pass the negative test.
+        run("docker", "run", "--rm", "--network", outer, img,
+            "timeout", "15", "nslookup", "example.com", timeout=25)
+        run("docker", "run", "--rm", "--network", inner, img, "sh", "-ceu",
+            'command -v nslookup >/dev/null; command -v timeout >/dev/null; '
+            'if timeout 15 nslookup example.com; then exit 23; fi; echo expected-dns-denial',
+            timeout=25)
         event_log(log, {"result": "preflight-pass-only", "image": img})
     finally:
         run("docker", "rm", "-f", target, check=False)
