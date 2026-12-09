@@ -6,13 +6,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 SYSTEM = HERE.parents[1]
 COMPOSE_FILE = HERE / "compose.yaml"
-STATE = SYSTEM / ".b0"
+STATE = Path(tempfile.gettempdir()) / ("chejian-b0-" + str(os.getuid()))
 NAMESPACE = re.compile(r"b0[a-z0-9]{4,16}\Z")
 
 
@@ -77,7 +78,10 @@ class Project:
 
     @contextlib.contextmanager
     def locked(self):
-        STATE.mkdir(exist_ok=True)
+        STATE.mkdir(mode=0o700, exist_ok=True)
+        info = STATE.lstat()
+        if STATE.is_symlink() or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError("namespace state directory must be private to the runner user")
         with (STATE / (self.ns + ".lock")).open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             self.validate_owners()
@@ -101,6 +105,11 @@ class Project:
         self.used.touch()
         self.database_up()
         self.helper("node", "infrastructure/b0/init.mjs")
+        counts = self.sql("SELECT json_build_object('records',(SELECT count(*) FROM b0.records),"
+                          "'probe_jobs',(SELECT count(*) FROM pgboss.job WHERE name='b0-probe'),"
+                          "'effects',(SELECT count(*) FROM b0.side_effects))")
+        files = self.helper("find", "/b0-files", "-type", "f").stdout.splitlines()
+        print(json.dumps({**json.loads(counts), "files": len(files)}))
 
     def up(self, *services):
         self.compose("up", "-d", "--no-build", "--pull", "never", *(services or ("db", "api", "worker")))

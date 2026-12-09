@@ -147,6 +147,7 @@ def test_jobs(p, work, prefix):
     require(state(job)["state"] == "pending" and effects(key) == 0, "job should remain pending")
     wait_for(lambda: not p.health()["worker"]["ok"], 30, "stale heartbeat reported healthy")
     require(b'data-b0-worker-state="down"' in page_snapshot(p), "page missed worker stop")
+    require(state(job)["state"] == "pending" and effects(key) == 0, "pending work changed while worker was down")
     p.compose("stop", "--timeout", "5", "api")
     denied = submit("echo", prefix + "-unavailable", check=False)
     require(denied != 0, "job submission worked without API")
@@ -160,19 +161,19 @@ def test_jobs(p, work, prefix):
 
     for kind in ["sleep", "effect_then_sleep"]:
         k = prefix + "-" + kind
-        job = submit(kind, k, 8)
+        job = submit(kind, k, 60)
         until(job, "active", 30)
         if kind == "effect_then_sleep":
             wait_for(lambda: effects(k) == 1, 15, "effect did not commit before interruption")
         p.compose("kill", "worker")
-        time.sleep(2)
+        time.sleep(5)
         require(state(job)["state"] != "completed", "interrupted job reported complete")
         p.compose("start", "worker")
         result = until(job, "completed")
         rows = effects(k)
         require(result["attempts"] == 2 and result["output"]["value"] == value(k), "wrong redelivery")
         require(rows == (2 if kind == "effect_then_sleep" else 1), "wrong redelivered effects")
-        note(kind + "_interrupted", attempts=result["attempts"], effect_rows=rows, output=result["output"])
+        note(kind + "_interrupted", sleep_s=60, attempts=result["attempts"], effect_rows=rows, output=result["output"])
 
     failed_key = prefix + "-fail"
     failed = submit("fail", failed_key)
@@ -251,6 +252,13 @@ def main():
         return
     smoke(p, expected)
     started = time.monotonic()
+    event_start = str(int(time.time()))
+    images_before = set(p.docker("image", "ls", "--no-trunc", "-q").stdout.splitlines())
+    first_seen = p.health()["worker"]["last_seen"]
+    time.sleep(15)
+    second_seen = p.health()["worker"]["last_seen"]
+    require(second_seen > first_seen, "worker heartbeat did not advance")
+    note("heartbeat", first_seen=first_seen, second_seen=second_seen, interval_seconds=15)
     inspect_project(p)
     note("network_controls", **verify_networks(p))
     with tempfile.TemporaryDirectory(prefix="b0-dev-") as wd:
@@ -270,6 +278,11 @@ def main():
     finally:
         p.compose("start", "db")
     smoke(p, expected)
+    images_after = set(p.docker("image", "ls", "--no-trunc", "-q").stdout.splitlines())
+    pulls = p.docker("events", "--since", event_start, "--until", str(int(time.time()) + 1),
+                     "--filter", "type=image", "--filter", "event=pull", "--format", "{{.Action}}").stdout.splitlines()
+    require(not pulls and images_after == images_before, "image inventory changed during offline tests")
+    note("offline_image_observation", pull_events=len(pulls), image_inventory_unchanged=True)
     note("regression", mutated_expectation_rc=mutation.returncode, db_stopped_rc=negative.returncode,
          restored_expected_and_db_rc=0, seconds=round(time.monotonic()-started, 2))
 
