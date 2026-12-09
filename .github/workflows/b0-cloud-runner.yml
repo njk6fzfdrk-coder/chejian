@@ -1,0 +1,178 @@
+name: B0-001 isolated cloud runner
+
+# Do not publish/ready this candidate or dispatch a run until the owner has
+# confirmed the account's included compute/storage and a zero-overage stop.
+# This file does not replace repository-integrity or change billing settings.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'system/**'
+      - '03_工程任务/B0-001/**'
+      - '.github/workflows/b0-cloud-runner.yml'
+      - '.github/b0/runner.py'
+  workflow_dispatch:
+    inputs:
+      delivery_sha:
+        description: 'Fixed B0 delivery commit (40 hex characters)'
+        required: true
+        type: string
+      exam_commit:
+        description: 'Registered cc exam v1.0 commit'
+        required: true
+        default: '93003ac025e2f51bb60d661ccf3d451969570a94'
+        type: string
+      manifest_sha256:
+        description: 'Registered exam manifest SHA-256'
+        required: true
+        default: '459900e05e3f983957752728cf5ebabd6e1dd7b568ca5526e1c325bcc4f12047'
+        type: string
+      runner_commit:
+        description: 'cc separately registered runtime runner commit'
+        required: true
+        type: string
+      runner_sha256:
+        description: 'cc registered runtime script SHA-256'
+        required: true
+        type: string
+      zero_cost_confirmed:
+        description: 'Owner has confirmed remaining allowance and hard zero-overage stop'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b0-001-cloud-runner
+  cancel-in-progress: false
+
+env:
+  EXAM_COMMIT: '93003ac025e2f51bb60d661ccf3d451969570a94'
+  EXAM_MANIFEST: '459900e05e3f983957752728cf5ebabd6e1dd7b568ca5526e1c325bcc4f12047'
+  TASK_COMMIT: '8109244b72f7b6a34a813feeac2957dc5a1ab463'
+
+jobs:
+  # Narrow pre-merge probe of this configuration only, never product code.
+  # No pull_request_target; a draft PR cannot run this job.
+  environment-probe:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'chatgpt/b0-001-cloud-runner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read exact configuration candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: control
+      - name: Test runner prerequisites and synthetic network controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b0-evidence"
+          python3 -I control/.github/b0/runner.py probe --evidence "$RUNNER_TEMP/b0-evidence"
+      - name: Retain bounded probe evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: b0-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b0-evidence/probe.jsonl
+          if-no-files-found: warn
+          retention-days: 3
+
+  build-and-exam:
+    # Developer self-test is not independent acceptance. Dispatch from main
+    # only; cc must check the registered runner hash/commit before dispatch.
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.draft == false &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.head.ref == 'codex/b0-001') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+       inputs.zero_cost_confirmed == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        phase: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["E1","E2"]' || '["SELFTEST"]') }}
+    env:
+      PHASE: ${{ matrix.phase }}
+      DELIVERY: ${{ github.event_name == 'workflow_dispatch' && inputs.delivery_sha || github.event.pull_request.head.sha }}
+      CONTROL: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.pull_request.base.sha }}
+      INPUT_EXAM: ${{ inputs.exam_commit }}
+      INPUT_MANIFEST: ${{ inputs.manifest_sha256 }}
+      CC_RUNNER_COMMIT: ${{ inputs.runner_commit }}
+      CC_RUNNER_SHA: ${{ inputs.runner_sha256 }}
+    steps:
+      - name: Validate immutable inputs before any checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DELIVERY" =~ ^[0-9a-f]{40}$ && "$CONTROL" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$PHASE" != SELFTEST ]]; then
+            [[ "$INPUT_EXAM" == "$EXAM_COMMIT" && "$INPUT_MANIFEST" == "$EXAM_MANIFEST" ]]
+            [[ "$CC_RUNNER_COMMIT" =~ ^[0-9a-f]{40}$ && "$CC_RUNNER_SHA" =~ ^[0-9a-f]{64}$ ]]
+          fi
+      - name: Checkout trusted main-side runner
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.CONTROL }}
+          path: control
+          persist-credentials: false
+      - name: Checkout exact delivery (do not execute yet)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.DELIVERY }}
+          path: delivery
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout registered independent exam
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXAM_COMMIT }}
+          path: exam
+          persist-credentials: false
+      - name: Checkout separately registered cc runtime script
+        if: matrix.phase != 'SELFTEST'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.runner_commit }}
+          path: cc-runtime
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exam bytes and static gate, then run isolated hooks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b0-evidence"
+          python3 -I control/.github/b0/runner.py execute \
+            --repo "$GITHUB_WORKSPACE/delivery" --control "$GITHUB_WORKSPACE/control" \
+            --exam "$GITHUB_WORKSPACE/exam" --runtime "$GITHUB_WORKSPACE/cc-runtime" \
+            --delivery "$DELIVERY" --base "$CONTROL" --phase "$PHASE" \
+            --runner-commit "$CC_RUNNER_COMMIT" --runner-sha "$CC_RUNNER_SHA" \
+            --evidence "$RUNNER_TEMP/b0-evidence"
+      - name: Check evidence size and allowed contents
+        if: ${{ always() }}
+        id: evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I control/.github/b0/runner.py evidence --evidence "$RUNNER_TEMP/b0-evidence"
+          echo 'ok=true' >> "$GITHUB_OUTPUT"
+      - name: Retain bounded synthetic evidence
+        if: ${{ always() && steps.evidence.outputs.ok == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: b0-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b0-evidence/
+          if-no-files-found: error
+          retention-days: 3
