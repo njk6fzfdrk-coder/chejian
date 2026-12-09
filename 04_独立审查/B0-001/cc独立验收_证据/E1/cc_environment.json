@@ -1,0 +1,41 @@
+{
+ "utc": "2026-12-09T11:07:50.542557Z",
+ "hook_driver_sha256": "64d8bebcb5d6ca657e265ed94a1fe14df03997c42bc806efc6ce7cd817c965e5",
+ "repo": "/home/runner/work/chejian/chejian/delivery",
+ "clean_checkout_at_start": true,
+ "python": "3.14.4",
+ "uname": "Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux",
+ "arch": "x86_64",
+ "nproc": "2",
+ "docker": "{\"Client\":{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Version\":\"29.4.2\",\"ApiVersion\":\"1.54\",\"DefaultAPIVersion\":\"1.54\",\"GitCommit\":\"055a478\",\"GoVersion\":\"go1.26.2\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri May  1 10:24:04 2026\",\"Context\":\"default\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Version\":\"29.4.2\",\"ApiVersion\":\"1.54\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.4.2\",\"Details\":{\"ApiVersion\":\"1.54\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri May  1 10:24:04 2026\",\"Experimental\":\"false\",\"GitCommit\":\"d329809\",\"GoVersion\":\"go1.26.2\",\"KernelVersion\":\"7.0.0-1020-azure\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.4.2\",\"Details\":{\"GitCommit\":\"b7a25261e029d68978bbf290df0a62fc819b3c51\"}},{\"Name\":\"runc\",\"Version\":\"1.5.3\",\"Details\":{\"GitCommit\":\"v1.5.3-0-g46365c62\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"d329809\",\"GoVersion\":\"go1.26.2\",\"KernelVersion\":\"7.0.0-1020-azure\",\"BuildTime\":\"2026-05-01T10:24:04.000000000+00:00\"}}",
+ "compose": "Docker Compose version v5.1.3",
+ "buildx": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+ "git": "git version 2.56.1",
+ "hostname": "runnervm5g69j",
+ "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+ "boot_id": "63dc66f3-1b80-49da-b05d-82428824fc0a\n",
+ "meminfo": "MemTotal:        8122092 kB",
+ "image_data": "[\n  {\n    \"group\": \"Operating System\",\n    \"detail\": \"Ubuntu\\n26.04.1\\nLTS\"\n  },\n  {\n    \"group\": \"Runner Image\",\n    \"detail\": \"Image: ubuntu-26.04\\nVersion: 20261129.15.1\\nIncluded Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md\\nImage Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15\"\n  }\n]\n",
+ "docker_info": {
+  "ServerVersion": "29.4.2",
+  "Driver": "overlayfs",
+  "DriverStatus": [
+   [
+    "driver-type",
+    "io.containerd.snapshotter.v1"
+   ]
+  ],
+  "CgroupVersion": "2",
+  "OperatingSystem": "Ubuntu 26.04.1 LTS",
+  "KernelVersion": "7.0.0-1020-azure",
+  "Architecture": "x86_64",
+  "NCPU": 2,
+  "MemTotal": 8317022208,
+  "DefaultRuntime": "runc",
+  "SecurityOptions": [
+   "name=apparmor",
+   "name=seccomp,profile=builtin",
+   "name=cgroupns"
+  ]
+ }
+}

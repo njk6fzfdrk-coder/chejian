@@ -1,0 +1,17 @@
+{"t": 0.0, "utc": "2026-12-09T11:25:27.262242Z", "step": "setup"}
+{"t": 1.4, "utc": "2026-12-09T11:25:28.648516Z", "step": "start", "item": "T1.1"}
+{"t": 1.4, "utc": "2026-12-09T11:25:28.648758Z", "step": "result", "item": "T1.1", "result": "pass", "detail": "本次新虚拟机上的新检出 W1，HEAD 5a9864ddc68ffea6754d080ef569af2effb23c61；考题文件与登记清单逐个一致（S0）；S1–S10 全部通过；S11 提示为 pass"}
+{"t": 1.4, "utc": "2026-12-09T11:25:28.649247Z", "step": "start", "item": "T1.2"}
+{"t": 59.0, "utc": "2026-12-09T11:26:26.289591Z", "step": "result", "item": "T1.2", "result": "pass", "detail": "prepare 退出码 0，用时 57.637 秒；之后 git status --porcelain --untracked-files=all 为空"}
+{"t": 67.1, "utc": "2026-12-09T11:26:34.409600Z", "step": "start", "item": "T1.3"}
+{"t": 67.3, "utc": "2026-12-09T11:26:34.558103Z", "step": "result", "item": "T1.3", "result": "pass", "detail": "init、up 退出码 0；每个常驻容器的镜像带 @sha256: 摘要或为本次 prepare 新建"}
+{"t": 67.3, "utc": "2026-12-09T11:26:34.561216Z", "step": "start", "item": "T1.4"}
+{"t": 83.6, "utc": "2026-12-09T11:26:50.854792Z", "step": "result", "item": "T1.4", "result": "pass", "detail": "up 返回后 1.1 秒健康全部正常；相隔 15 秒 last_seen 由 2026-12-09T11:26:34.837Z 前进到 2026-12-09T11:26:48.844Z"}
+{"t": 83.6, "utc": "2026-12-09T11:26:50.855297Z", "step": "start", "item": "T1.5"}
+{"t": 83.8, "utc": "2026-12-09T11:26:51.088262Z", "step": "result", "item": "T1.5", "result": "pass", "detail": "select 1 成功；api、worker、db 是三个不同的运行中容器"}
+{"t": 83.8, "utc": "2026-12-09T11:26:51.088802Z", "step": "start", "item": "T1.6"}
+{"t": 99.4, "utc": "2026-12-09T11:27:06.634750Z", "step": "result", "item": "T1.6", "result": "pass", "detail": "停止后 14.7 秒 worker.ok=false；启动后 0.5 秒恢复 true"}
+{"t": 99.4, "utc": "2026-12-09T11:27:06.635225Z", "step": "start", "item": "T1.7"}
+{"t": 99.8, "utc": "2026-12-09T11:27:07.075473Z", "step": "result", "item": "T1.7", "result": "pass", "detail": "簿记表之外 2 张表都是 0 行；文件卷里除 .b0- 标记外没有文件"}
+{"t": 99.8, "utc": "2026-12-09T11:27:07.075925Z", "step": "start", "item": "T1.8"}
+{"t": 100.4, "utc": "2026-12-09T11:27:07.639042Z", "step": "result", "item": "T1.8", "result": "pass", "detail": "down 退出码 0；b0fe8f18a43d69 没有运行中的容器"}

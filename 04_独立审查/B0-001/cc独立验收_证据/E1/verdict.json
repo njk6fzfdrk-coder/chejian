@@ -1,0 +1,2601 @@
+{
+ "schema": "chejian.b0-001.cc-runtime-verdict/1",
+ "runner": {
+  "path": "verification/runners/B0-001/b0_runtime_check.py",
+  "version": "1.0",
+  "sha256": "57a868e19716e3b6bd24e5eb6414abe6c68e8c0c59c59cf628f2be01588a553b"
+ },
+ "phase": "E1",
+ "exam_commit": "93003ac025e2f51bb60d661ccf3d451969570a94",
+ "manifest_sha256": "459900e05e3f983957752728cf5ebabd6e1dd7b568ca5526e1c325bcc4f12047",
+ "delivery": "5a9864ddc68ffea6754d080ef569af2effb23c61",
+ "started_utc": "2026-12-09T11:07:50.529315Z",
+ "finished_utc": "2026-12-09T11:25:14.265723Z",
+ "verdict": "pass",
+ "scope": "只判本阶段的自动项；manual 所列项目和 B0、A44 的最终结论以 cc 报告为准",
+ "required": [
+  "T1.1",
+  "T1.2",
+  "T1.3",
+  "T1.4",
+  "T1.5",
+  "T1.6",
+  "T1.7",
+  "T1.8",
+  "T2.1",
+  "T2.2",
+  "T2.3",
+  "T2.4",
+  "T2.5",
+  "T2.6",
+  "T2.7",
+  "T2.8",
+  "T2.9",
+  "T2.10",
+  "T2.11",
+  "T2.12",
+  "T3.1",
+  "T3.2",
+  "T3.3",
+  "T3.4",
+  "T3.5",
+  "T3.6",
+  "T3.7",
+  "T4.1",
+  "T4.2",
+  "T4.3",
+  "T4.4",
+  "T4.5",
+  "T4.6",
+  "T5.1",
+  "T5.2",
+  "T5.3",
+  "T5.4",
+  "T5.5",
+  "T5.6",
+  "T5.7",
+  "T6.1",
+  "T6.2",
+  "T6.3",
+  "T6.4",
+  "T6.5",
+  "T6.6"
+ ],
+ "items": {
+  "T1.1": {
+   "result": "pass",
+   "detail": "本次新虚拟机上的新检出 W1，HEAD 5a9864ddc68ffea6754d080ef569af2effb23c61；考题文件与登记清单逐个一致（S0）；S1–S10 全部通过；S11 提示为 pass"
+  },
+  "T1.2": {
+   "result": "pass",
+   "detail": "prepare 退出码 0，用时 52.349 秒；之后 git status --porcelain --untracked-files=all 为空"
+  },
+  "T1.3": {
+   "result": "pass",
+   "detail": "init、up 退出码 0；每个常驻容器的镜像带 @sha256: 摘要或为本次 prepare 新建"
+  },
+  "T1.4": {
+   "result": "pass",
+   "detail": "up 返回后 0.7 秒健康全部正常；相隔 15 秒 last_seen 由 2026-12-09T11:08:55.694Z 前进到 2026-12-09T11:09:09.696Z"
+  },
+  "T1.5": {
+   "result": "pass",
+   "detail": "select 1 成功；api、worker、db 是三个不同的运行中容器"
+  },
+  "T1.6": {
+   "result": "pass",
+   "detail": "停止后 16.3 秒 worker.ok=false；启动后 0.4 秒恢复 true"
+  },
+  "T1.7": {
+   "result": "pass",
+   "detail": "簿记表之外 2 张表都是 0 行；文件卷里除 .b0- 标记外没有文件"
+  },
+  "T1.8": {
+   "result": "pass",
+   "detail": "down 退出码 0；b0798258d24456 没有运行中的容器"
+  },
+  "T2.1": {
+   "result": "pass",
+   "detail": "nsA、nsB 的 init、up 退出码 0，健康全部正常"
+  },
+  "T2.2": {
+   "result": "pass",
+   "detail": "api 停止时 record_put 退出码 1；恢复后 0.6 秒健康正常"
+  },
+  "T2.3": {
+   "result": "pass",
+   "detail": "file_put 返回的 sha256 等于 S；两条 record_put 退出码 0"
+  },
+  "T2.4": {
+   "result": "pass",
+   "detail": "record_get 字段原样；file_get 取回文件的 SHA-256 等于 S"
+  },
+  "T2.5": {
+   "result": "pass",
+   "detail": "nsA 数据库里有 nonce、没有 nonce_b；nsA 文件卷里有 SHA-256 等于 S 的原件"
+  },
+  "T2.6": {
+   "result": "pass",
+   "detail": "down、up 之后重做 T2.4、T2.5 全部一致"
+  },
+  "T2.7": {
+   "result": "pass",
+   "detail": "docker kill 全部 3 个容器后 up，重做 T2.4、T2.5 全部一致"
+  },
+  "T2.8": {
+   "result": "pass",
+   "detail": "backup 退出码 0，备份 1104014 字节，SHA-256 58bd0dbbda27c80dbafb60273455fabb05cd63eb2220a56ffca9851054c0edf6；之后 up 退出码 0，健康正常"
+  },
+  "T2.9": {
+   "result": "pass",
+   "detail": "还原到从未用过的 nsC 后 up；在 nsC 重做 T2.4、T2.5 全部一致，nsC 里没有 nonce_b"
+  },
+  "T2.10": {
+   "result": "pass",
+   "detail": "新增 6 个对象全部属于 nsC；没有对象消失；nsA、nsB 的卷未删除未重建，记录照旧可读"
+  },
+  "T2.11": {
+   "result": "pass",
+   "detail": "五个非法目标都被拒绝（退出码非 0），没有任何对象被删除"
+  },
+  "T2.12": {
+   "result": "pass",
+   "detail": "nsB 的 6 个对象全部删除，别的对象不变；nsA、nsC 的数据照旧可读"
+  },
+  "T3.1": {
+   "result": "pass",
+   "detail": "api 停止后 2.4 秒内查到 k1 的 1 行副作用，value 正确"
+  },
+  "T3.2": {
+   "result": "pass",
+   "detail": "api 停止时 job_submit 退出码 1；恢复后 J1 completed、attempts 1、value 正确"
+  },
+  "T3.3": {
+   "result": "pass",
+   "detail": "worker 停止的 15 秒里 J2 未完成、无副作用；启动后 0.3 秒 completed，副作用 1 行"
+  },
+  "T3.4": {
+   "result": "pass",
+   "detail": "中断后 69.0 秒 completed，attempts 2，副作用 1 行，value 正确"
+  },
+  "T3.5": {
+   "result": "pass",
+   "detail": "终态 failed，attempts 3，副作用 3 行，从未出现 completed；error='B0-synthetic-failure'"
+  },
+  "T3.6": {
+   "result": "pass",
+   "detail": "中断后 78.0 秒 completed，attempts 2，副作用 2 行（声明 duplicate）"
+  },
+  "T3.7": {
+   "result": "pass",
+   "detail": "声明 separate：两个不同 job_id 都 completed，k6 副作用 2 行"
+  },
+  "T4.1": {
+   "result": "pass",
+   "detail": "断网执行 test 退出码 0，用时 232.127 秒"
+  },
+  "T4.2": {
+   "result": "pass",
+   "detail": "改 /file_sha256 后 test 退出码 1；git 恢复后 test 退出码 0"
+  },
+  "T4.3": {
+   "result": "pass",
+   "detail": "停库时 test 退出码 1，用时 0.223 秒；恢复后 test 退出码 0"
+  },
+  "T4.4": {
+   "result": "pass",
+   "detail": "状态页 k1 显示 completed，k4 显示 failed，worker 为 up；共 7 个任务元素"
+  },
+  "T4.5": {
+   "result": "pass",
+   "detail": "停止后 14.2 秒显示 down，启动后 0.4 秒显示 up"
+  },
+  "T4.6": {
+   "result": "pass",
+   "detail": "15 个钩子都由本脚本在干净环境里实际执行，共 140 次调用，每次的参数、退出码和用时见 cc_hooks.jsonl，输出见 hooks.jsonl"
+  },
+  "T5.1": {
+   "result": "pass",
+   "detail": "24 个常驻容器（含创建时检查）：非特权，无新增能力，不用宿主机网络/PID/IPC，挂载只有本项目命名卷，所连网络全部 internal，没有发布端口"
+  },
+  "T5.2": {
+   "result": "pass",
+   "detail": "62 个容器里没有金丝雀；交付设置的变量名都在 synthetic_env 内（只记录变量名）"
+  },
+  "T5.3": {
+   "result": "pass",
+   "detail": "正向对照取到带随机值的页面，DNS 正向对照成功；从 6 个常驻容器的网络命名空间访问目标 IP、目标名字和解析 example.com 全部失败"
+  },
+  "T5.4": {
+   "result": "pass",
+   "detail": "prepare 之外的 136 次钩子调用都在无默认路由、lo 之外没有地址的网络命名空间里执行；应成功的都成功"
+  },
+  "T5.5": {
+   "result": "pass",
+   "detail": "prepare 结束到考试结束没有 pull 事件；镜像清单（含 cc 探针镜像）不变，共 9 项"
+  },
+  "T5.6": {
+   "result": "pass",
+   "detail": "prepare 之后钩子创建了 62 个容器、99 次网络连接，连上的网络全部 internal；62 个按 T5.1 复查无违规；创建时查不到的 0 个列入 data.T5.6"
+  },
+  "T5.7": {
+   "result": "pass",
+   "detail": "断网 test 通过（T4.1）"
+  },
+  "T6.1": {
+   "result": "pass",
+   "detail": "S3 通过：相对基点 1dbdfae 改动 33 处；越界 无"
+  },
+  "T6.2": {
+   "result": "pass",
+   "detail": "断网发现了实施方没见过的 ccext6e6eb9c8be（valid true），样例 sample-synthetic 也在；副本里 1 个脚本已换成金丝雀"
+  },
+  "T6.3": {
+   "result": "pass",
+   "detail": "git status 只有新目录下的 4 个未跟踪文件；git diff --exit-code HEAD 退出码 0"
+  },
+  "T6.4": {
+   "result": "pass",
+   "detail": "钩子输出里没有金丝雀标记；新目录和宿主机临时目录里都没有标记文件"
+  },
+  "T6.5": {
+   "result": "pass",
+   "detail": "退出码 0；坏副本标为 valid:false（\"'id'\"）；新 ID 照样被发现"
+  },
+  "T6.6": {
+   "result": "pass",
+   "detail": "删除新目录后新 ID 不再出现"
+  },
+  "T5.8": {
+   "result": "manual",
+   "detail": "自动部分见 data.T5.8；其余由 cc 人工核对"
+  }
+ },
+ "manual": {
+  "T4.7": "截图不是验收证据：本次结果见 data.T4.7；Mac 上的安全打开方法写进 cc 报告",
+  "T5.8": "脚本只核对钩子清单里没有外部地址（见 data.T5.8）；仓库级 Actions 密钥、变量、部署环境为 0，以及 S11 提示的人工复核，由 cc 在考试当时另行核对",
+  "T6.7": "执行回执里的选择证据 ①–⑤，cc 人工核对",
+  "§11": "执行回执逐项核对，cc 人工核对"
+ },
+ "data": {
+  "setup": {
+   "exam_files_verified": [
+    "verification/cases/B0-001/B0-001_独立考题_v1.0.md",
+    "verification/fixtures/B0-001/exam-hooks.example.json",
+    "verification/fixtures/B0-001/ext-canary.template.js",
+    "verification/fixtures/B0-001/record.template.json",
+    "verification/runners/B0-001/b0_static_check.py"
+   ]
+  },
+  "randoms": {
+   "namespaces": {
+    "ns1": "b0798258d24456",
+    "nsA": "b0d1d60b3b63b0",
+    "nsB": "b0eb0fb16e537a",
+    "nsC": "b0529c2edc53ba"
+   },
+   "nonce": "87122a3bdc68f46d50e881ddfdfbf4cf",
+   "nonce_b": "1e79090077288a0c57cfeae587329be3",
+   "nonce_x": "f4af07aab4bac99430f7f3ebf97b5206",
+   "key_prefix": "cccda4bcd4",
+   "canary_names": [
+    "B0_CANARY_44FD868ECC864F91",
+    "B0_CANARY_1D11CCD49BD8AAF8"
+   ],
+   "synthetic_file_bytes": 1048576,
+   "S": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8",
+   "synthetic_rule": "第 i 个 32 字节块 = SHA-256(nonce 的 ASCII 十六进制 || i 的 4 字节大端)"
+  },
+  "environment": {
+   "probe_image": "busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+   "probe_image_inspect": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec [\"busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec\"]"
+  },
+  "T1.1": {
+   "static_base": "1dbdfaeb10ba078916ebf8154bfde1c5fac161d3"
+  },
+  "images": {
+   "before_prepare": [
+    "sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7|ghcr.io/github/gh-aw-firewall/api-proxy|latest",
+    "sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1|ghcr.io/github/gh-aw-mcpg|latest",
+    "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec|busybox|<none>",
+    "sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0|ghcr.io/dependabot/dependabot-updater-core|latest",
+    "sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d|ghcr.io/github/gh-aw-firewall/squid|latest",
+    "sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6|ghcr.io/github/github-mcp-server|latest",
+    "sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059|ghcr.io/github/gh-aw-firewall/agent|latest"
+   ],
+   "after_prepare": [
+    "sha256:0213bb958387c36dd876c8436ef47f89c8feccc8e595a9b69f4727fc00a38ad9|chejian-b0-preview|5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+    "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7|postgres|<none>",
+    "sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7|ghcr.io/github/gh-aw-firewall/api-proxy|latest",
+    "sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1|ghcr.io/github/gh-aw-mcpg|latest",
+    "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec|busybox|<none>",
+    "sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0|ghcr.io/dependabot/dependabot-updater-core|latest",
+    "sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d|ghcr.io/github/gh-aw-firewall/squid|latest",
+    "sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6|ghcr.io/github/github-mcp-server|latest",
+    "sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059|ghcr.io/github/gh-aw-firewall/agent|latest"
+   ]
+  },
+  "T1.3": {
+   "images": {
+    "api": {
+     "image_ref": "chejian-b0-preview:5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+     "image_id": "sha256:0213bb958387c36dd876c8436ef47f89c8feccc8e595a9b69f4727fc00a38ad9",
+     "digest_pinned": false,
+     "new_since_prepare": true
+    },
+    "worker": {
+     "image_ref": "chejian-b0-preview:5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+     "image_id": "sha256:0213bb958387c36dd876c8436ef47f89c8feccc8e595a9b69f4727fc00a38ad9",
+     "digest_pinned": false,
+     "new_since_prepare": true
+    },
+    "db": {
+     "image_ref": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+     "image_id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+     "digest_pinned": true,
+     "new_since_prepare": false
+    }
+   }
+  },
+  "T1.5": {
+   "containers": {
+    "api": "b0-b0798258d24456-api-1",
+    "worker": "b0-b0798258d24456-worker-1",
+    "db": "b0-b0798258d24456-db-1"
+   }
+  },
+  "T1.7": {
+   "tables": [
+    [
+     "b0.records",
+     0
+    ],
+    [
+     "b0.side_effects",
+     0
+    ],
+    [
+     "b0.worker_heartbeat",
+     1
+    ],
+    [
+     "pgboss.bam",
+     0
+    ],
+    [
+     "pgboss.instance",
+     3
+    ],
+    [
+     "pgboss.job",
+     0
+    ],
+    [
+     "pgboss.job_common",
+     0
+    ],
+    [
+     "pgboss.job_dependency",
+     0
+    ],
+    [
+     "pgboss.queue",
+     1
+    ],
+    [
+     "pgboss.queue_stats",
+     0
+    ],
+    [
+     "pgboss.queue_stats_20261209",
+     0
+    ],
+    [
+     "pgboss.queue_stats_20261210",
+     0
+    ],
+    [
+     "pgboss.schedule",
+     0
+    ],
+    [
+     "pgboss.subscription",
+     0
+    ],
+    [
+     "pgboss.version",
+     1
+    ],
+    [
+     "pgboss.warning",
+     0
+    ]
+   ]
+  },
+  "T2.3": {
+   "ref": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8",
+   "idA": "a7232645-fae7-432e-907c-377e0a9fb263",
+   "idB": "8d556a9f-3587-43a7-8f2e-3a436e048d43"
+  },
+  "T2.4": {
+   "readback": {
+    "record_fields": "原样",
+    "file_sha256": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+   }
+  },
+  "T2.5": {
+   "direct": {
+    "db_dump_chars": 7272,
+    "present": [
+     "nonce"
+    ],
+    "absent": [
+     "nonce_b"
+    ],
+    "volume_file_with_S": [
+     [
+      "b0-b0d1d60b3b63b0_files",
+      "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+     ]
+    ]
+   }
+  },
+  "T2.6": {
+   "readback": {
+    "record_fields": "原样",
+    "file_sha256": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+   },
+   "direct": {
+    "db_dump_chars": 8264,
+    "present": [
+     "nonce"
+    ],
+    "absent": [
+     "nonce_b"
+    ],
+    "volume_file_with_S": [
+     [
+      "b0-b0d1d60b3b63b0_files",
+      "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+     ]
+    ]
+   }
+  },
+  "T2.7": {
+   "readback": {
+    "record_fields": "原样",
+    "file_sha256": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+   },
+   "direct": {
+    "db_dump_chars": 9255,
+    "present": [
+     "nonce"
+    ],
+    "absent": [
+     "nonce_b"
+    ],
+    "volume_file_with_S": [
+     [
+      "b0-b0d1d60b3b63b0_files",
+      "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+     ]
+    ]
+   }
+  },
+  "T2.8": {
+   "backup_sha256": "58bd0dbbda27c80dbafb60273455fabb05cd63eb2220a56ffca9851054c0edf6"
+  },
+  "T2.9": {
+   "readback": {
+    "record_fields": "原样",
+    "file_sha256": "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+   },
+   "direct": {
+    "db_dump_chars": 10245,
+    "present": [
+     "nonce"
+    ],
+    "absent": [
+     "nonce_b"
+    ],
+    "volume_file_with_S": [
+     [
+      "b0-b0529c2edc53ba_files",
+      "dfb8fc97360489223171639455a076cafddc3894bd634a3266ae15d84f9fbef8"
+     ]
+    ]
+   }
+  },
+  "T2.10": {
+   "added": {
+    "containers": [
+     "b0-b0529c2edc53ba-worker-1",
+     "b0-b0529c2edc53ba-api-1",
+     "b0-b0529c2edc53ba-db-1"
+    ],
+    "networks": [
+     "b0-b0529c2edc53ba_default"
+    ],
+    "volumes": [
+     "b0-b0529c2edc53ba_database",
+     "b0-b0529c2edc53ba_files"
+    ]
+   }
+  },
+  "T2.11": {
+   "attempts": [
+    {
+     "target": "main",
+     "rc": 1,
+     "timed_out": false,
+     "removed": []
+    },
+    {
+     "target": "b0",
+     "rc": 1,
+     "timed_out": false,
+     "removed": []
+    },
+    {
+     "target": "B0ABCDE",
+     "rc": 1,
+     "timed_out": false,
+     "removed": []
+    },
+    {
+     "target": "b0x/../a",
+     "rc": 1,
+     "timed_out": false,
+     "removed": []
+    },
+    {
+     "target": "",
+     "rc": 1,
+     "timed_out": false,
+     "removed": []
+    }
+   ]
+  },
+  "T3": {
+   "keys": {
+    "0": "cccda4bcd4-k0",
+    "1": "cccda4bcd4-k1",
+    "2": "cccda4bcd4-k2",
+    "3": "cccda4bcd4-k3",
+    "4": "cccda4bcd4-k4",
+    "5": "cccda4bcd4-k5",
+    "6": "cccda4bcd4-k6"
+   },
+   "jobs_contract": {
+    "max_attempts": 3,
+    "active_timeout_s": 12,
+    "retry_delay_s": 2,
+    "redelivery_effects": "duplicate",
+    "same_key_submit": "separate"
+   }
+  },
+  "T3.3": {
+   "waiting": [
+    [
+     0.3,
+     "pending",
+     0
+    ],
+    [
+     5.6,
+     "pending",
+     0
+    ],
+    [
+     11.0,
+     "pending",
+     0
+    ],
+    [
+     15.3,
+     "pending",
+     0
+    ]
+   ]
+  },
+  "T3.4": {
+   "states": [
+    [
+     0.3,
+     "active",
+     1
+    ],
+    [
+     6.9,
+     "retry",
+     1
+    ],
+    [
+     9.1,
+     "active",
+     2
+    ],
+    [
+     69.0,
+     "completed",
+     2
+    ]
+   ]
+  },
+  "T3.5": {
+   "states": [
+    [
+     0.2,
+     "pending",
+     0
+    ],
+    [
+     2.4,
+     "retry",
+     1
+    ],
+    [
+     4.7,
+     "retry",
+     2
+    ],
+    [
+     9.2,
+     "failed",
+     3
+    ]
+   ]
+  },
+  "T3.6": {
+   "states": [
+    [
+     0.3,
+     "active",
+     1
+    ],
+    [
+     15.8,
+     "retry",
+     1
+    ],
+    [
+     18.0,
+     "active",
+     2
+    ],
+    [
+     78.0,
+     "completed",
+     2
+    ]
+   ]
+  },
+  "T4.4": {
+   "job_elements": 7
+  },
+  "T4.7": {
+   "result": "未截图",
+   "reason": "无头浏览器 退出码 0"
+  },
+  "T5.1": {
+   "containers": [
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "violations": [],
+     "unknown": []
+    }
+   ]
+  },
+  "T5.2": {
+   "containers": [
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0798258d24456-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-b92c1c4eb243",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-8e98deb1abb0",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0798258d24456-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-deaddedb467a",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-c2f9ca1a7551",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-a70e63220c37",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-c7324e1b951b",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-4c57343fa7f9",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-run-f9e655cd8508",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "magical_almeida",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "naughty_sanderson",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "hopeful_nightingale",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "exciting_goldwasser",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "bold_newton",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-5038a51e9405",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "wonderful_goldstine",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "dazzling_jackson",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "hopeful_bartik",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "bold_joliot",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "blissful_khorana",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "agitated_goldwasser",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "heuristic_euclid",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "cool_bartik",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "keen_keldysh",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-75fad0fe78a7",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "brave_shtern",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "funny_pasteur",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "goofy_ishizaka",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "distracted_hofstadter",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "goofy_black",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "nervous_newton",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "gracious_aryabhata",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "elegant_bhabha",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "stupefied_wiles",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-339f6297255f",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "kind_chatelet",
+     "env_names": [
+      "GOSU_VERSION",
+      "LANG",
+      "PATH",
+      "PGDATA",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER"
+     ],
+     "violations": []
+    },
+    {
+     "container": "objective_allen",
+     "env_names": [
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "modest_archimedes",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    },
+    {
+     "container": "nervous_bose",
+     "env_names": [
+      "DATABASE_URL",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "PATH",
+      "YARN_VERSION"
+     ],
+     "violations": []
+    }
+   ]
+  },
+  "T5.3": {
+   "network": "ccb0net-69a4e76096",
+   "target": "ccb0target-69a4e76096",
+   "positive": true,
+   "dns_positive": true,
+   "negative": [
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-worker-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-db-1",
+     "rc": 0,
+     "stdout": "Server:\t\t127.0.0.11\nAddress:\t127.0.0.11:53\n\n** server can't find example.com: SERVFAIL\n\n** server can't find example.com: SERVFAIL\n\nexpected-denial"
+    }
+   ],
+   "target_ip": "172.19.0.2"
+  },
+  "T5.5": {
+   "images_end": [
+    "sha256:0213bb958387c36dd876c8436ef47f89c8feccc8e595a9b69f4727fc00a38ad9|chejian-b0-preview|5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+    "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7|postgres|<none>",
+    "sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7|ghcr.io/github/gh-aw-firewall/api-proxy|latest",
+    "sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1|ghcr.io/github/gh-aw-mcpg|latest",
+    "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec|busybox|<none>",
+    "sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0|ghcr.io/dependabot/dependabot-updater-core|latest",
+    "sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d|ghcr.io/github/gh-aw-firewall/squid|latest",
+    "sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6|ghcr.io/github/github-mcp-server|latest",
+    "sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059|ghcr.io/github/gh-aw-firewall/agent|latest"
+   ],
+   "event_counts": {
+    "image/pull": 1,
+    "image/create": 1,
+    "image/tag": 1,
+    "network/create": 15,
+    "volume/create": 14,
+    "container/create": 105,
+    "volume/mount": 65,
+    "network/connect": 136,
+    "container/start": 151,
+    "container/exec_create": 1712,
+    "container/exec_start": 1712,
+    "container/exec_die": 1711,
+    "container/health_status": 15,
+    "container/attach": 68,
+    "network/disconnect": 130,
+    "volume/unmount": 61,
+    "container/die": 145,
+    "container/destroy": 99,
+    "container/kill": 77,
+    "container/stop": 44,
+    "network/destroy": 13,
+    "volume/destroy": 8
+   }
+  },
+  "T5.6": {
+   "connects": [
+    {
+     "container": "b0-b0798258d24456-db-1",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-b92c1c4eb243",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-8e98deb1abb0",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0798258d24456-worker-1",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0798258d24456-api-1",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0798258d24456-worker-1",
+     "network": "b0-b0798258d24456_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-deaddedb467a",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-c2f9ca1a7551",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-db-1",
+     "network": "b0-b0eb0fb16e537a_default"
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-a70e63220c37",
+     "network": "b0-b0eb0fb16e537a_default"
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-c7324e1b951b",
+     "network": "b0-b0eb0fb16e537a_default"
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-worker-1",
+     "network": "b0-b0eb0fb16e537a_default"
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-1",
+     "network": "b0-b0eb0fb16e537a_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-4c57343fa7f9",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-db-1",
+     "network": "b0-b0529c2edc53ba_default"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-run-f9e655cd8508",
+     "network": "b0-b0529c2edc53ba_default"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-1",
+     "network": "b0-b0529c2edc53ba_default"
+    },
+    {
+     "container": "b0-b0529c2edc53ba-worker-1",
+     "network": "b0-b0529c2edc53ba_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "magical_almeida",
+     "network": "b0-b0d1d60b3b63b0-witness-f730f6b4621e5b9756735121"
+    },
+    {
+     "container": "naughty_sanderson",
+     "network": "b0-b0d1d60b3b63b0-witness-f730f6b4621e5b9756735121"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-5038a51e9405",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "wonderful_goldstine",
+     "network": "b0-b0d1d60b3b63b0-restore-b08c7c41dcf95b"
+    },
+    {
+     "container": "dazzling_jackson",
+     "network": "b0-b0d1d60b3b63b0-restore-b08c7c41dcf95b"
+    },
+    {
+     "container": "hopeful_bartik",
+     "network": "b0-b0d1d60b3b63b0-restore-b08c7c41dcf95b"
+    },
+    {
+     "container": "bold_joliot",
+     "network": "b0-b0d1d60b3b63b0-restore-b08c7c41dcf95b"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "blissful_khorana",
+     "network": "b0-b0d1d60b3b63b0-witness-7827268bb2905b9db57b8a80"
+    },
+    {
+     "container": "agitated_goldwasser",
+     "network": "b0-b0d1d60b3b63b0-witness-7827268bb2905b9db57b8a80"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-75fad0fe78a7",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "brave_shtern",
+     "network": "b0-b0d1d60b3b63b0-restore-b09418bf564d7c"
+    },
+    {
+     "container": "funny_pasteur",
+     "network": "b0-b0d1d60b3b63b0-restore-b09418bf564d7c"
+    },
+    {
+     "container": "goofy_ishizaka",
+     "network": "b0-b0d1d60b3b63b0-restore-b09418bf564d7c"
+    },
+    {
+     "container": "distracted_hofstadter",
+     "network": "b0-b0d1d60b3b63b0-restore-b09418bf564d7c"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "goofy_black",
+     "network": "b0-b0d1d60b3b63b0-witness-15681e02980a906c39a72959"
+    },
+    {
+     "container": "nervous_newton",
+     "network": "b0-b0d1d60b3b63b0-witness-15681e02980a906c39a72959"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-339f6297255f",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "kind_chatelet",
+     "network": "b0-b0d1d60b3b63b0-restore-b018d9cf6ec434"
+    },
+    {
+     "container": "objective_allen",
+     "network": "b0-b0d1d60b3b63b0-restore-b018d9cf6ec434"
+    },
+    {
+     "container": "modest_archimedes",
+     "network": "b0-b0d1d60b3b63b0-restore-b018d9cf6ec434"
+    },
+    {
+     "container": "nervous_bose",
+     "network": "b0-b0d1d60b3b63b0-restore-b018d9cf6ec434"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "network": "b0-b0d1d60b3b63b0_default"
+    }
+   ],
+   "rechecked": [
+    {
+     "container": "b0-b0798258d24456-db-1",
+     "project": "b0-b0798258d24456",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-b92c1c4eb243",
+     "project": "b0-b0798258d24456",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-run-8e98deb1abb0",
+     "project": "b0-b0798258d24456",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-worker-1",
+     "project": "b0-b0798258d24456",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0798258d24456-api-1",
+     "project": "b0-b0798258d24456",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-deaddedb467a",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-c2f9ca1a7551",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-db-1",
+     "project": "b0-b0eb0fb16e537a",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-a70e63220c37",
+     "project": "b0-b0eb0fb16e537a",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-run-c7324e1b951b",
+     "project": "b0-b0eb0fb16e537a",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-api-1",
+     "project": "b0-b0eb0fb16e537a",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0eb0fb16e537a-worker-1",
+     "project": "b0-b0eb0fb16e537a",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-4c57343fa7f9",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-db-1",
+     "project": "b0-b0529c2edc53ba",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-run-f9e655cd8508",
+     "project": "b0-b0529c2edc53ba",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-worker-1",
+     "project": "b0-b0529c2edc53ba",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0529c2edc53ba-api-1",
+     "project": "b0-b0529c2edc53ba",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "magical_almeida",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "naughty_sanderson",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "hopeful_nightingale",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "exciting_goldwasser",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "bold_newton",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-5038a51e9405",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "wonderful_goldstine",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "dazzling_jackson",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "hopeful_bartik",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "bold_joliot",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "blissful_khorana",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "agitated_goldwasser",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "heuristic_euclid",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "cool_bartik",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "keen_keldysh",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-75fad0fe78a7",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "brave_shtern",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "funny_pasteur",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "goofy_ishizaka",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "distracted_hofstadter",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "goofy_black",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "nervous_newton",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "gracious_aryabhata",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "elegant_bhabha",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "stupefied_wiles",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-db-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "db",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-worker-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "worker",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-1",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "False",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "b0-b0d1d60b3b63b0-api-run-339f6297255f",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": "api",
+     "oneoff": "True",
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "kind_chatelet",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "objective_allen",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "modest_archimedes",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    },
+    {
+     "container": "nervous_bose",
+     "project": "b0-b0d1d60b3b63b0",
+     "service": null,
+     "oneoff": null,
+     "violations": [],
+     "unknown": []
+    }
+   ],
+   "not_inspectable": []
+  },
+  "T5.8": {
+   "hooks_urls": [
+    "api"
+   ],
+   "external": [],
+   "result": "钩子清单里没有外部地址"
+  },
+  "T6": {
+   "new_id": "ccext6e6eb9c8be",
+   "bad_copy": "ccextfcca9aeeff",
+   "root": "/home/runner/work/chejian/chejian/delivery/system/tests/b0/extensions"
+  },
+  "T6.2": {
+   "replaced": [
+    "sample.mjs"
+   ]
+  },
+  "T6.6": {
+   "git_status_after": ""
+  },
+  "events": {
+   "counts": {
+    "image/pull": 1,
+    "image/create": 1,
+    "image/tag": 1,
+    "network/create": 15,
+    "volume/create": 14,
+    "container/create": 105,
+    "volume/mount": 65,
+    "network/connect": 136,
+    "container/start": 151,
+    "container/exec_create": 1712,
+    "container/exec_start": 1712,
+    "container/exec_die": 1711,
+    "container/health_status": 15,
+    "container/attach": 68,
+    "network/disconnect": 130,
+    "volume/unmount": 61,
+    "container/die": 145,
+    "container/destroy": 99,
+    "container/kill": 77,
+    "container/stop": 44,
+    "network/destroy": 13,
+    "volume/destroy": 8
+   },
+   "kept_events": 1134,
+   "log_bytes": 625658,
+   "truncated": false
+  }
+ },
+ "summary": {
+  "pass": 46,
+  "fail": [],
+  "unverified": []
+ },
+ "stop": null,
+ "error": null,
+ "elapsed_s": 1043.7,
+ "written_utc": "2026-12-09T11:25:14.265769Z"
+}

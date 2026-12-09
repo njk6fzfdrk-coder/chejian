@@ -1,0 +1,95 @@
+{"t": 0.0, "utc": "2026-12-09T11:07:50.529912Z", "step": "setup"}
+{"t": 1.7, "utc": "2026-12-09T11:07:52.209301Z", "step": "start", "item": "T1.1"}
+{"t": 1.7, "utc": "2026-12-09T11:07:52.209509Z", "step": "result", "item": "T1.1", "result": "pass", "detail": "本次新虚拟机上的新检出 W1，HEAD 5a9864ddc68ffea6754d080ef569af2effb23c61；考题文件与登记清单逐个一致（S0）；S1–S10 全部通过；S11 提示为 pass"}
+{"t": 1.7, "utc": "2026-12-09T11:07:52.209976Z", "step": "start", "item": "T1.2"}
+{"t": 54.0, "utc": "2026-12-09T11:08:44.562068Z", "step": "result", "item": "T1.2", "result": "pass", "detail": "prepare 退出码 0，用时 52.349 秒；之后 git status --porcelain --untracked-files=all 为空"}
+{"t": 64.9, "utc": "2026-12-09T11:08:55.462657Z", "step": "start", "item": "T1.3"}
+{"t": 65.0, "utc": "2026-12-09T11:08:55.575577Z", "step": "result", "item": "T1.3", "result": "pass", "detail": "init、up 退出码 0；每个常驻容器的镜像带 @sha256: 摘要或为本次 prepare 新建"}
+{"t": 65.1, "utc": "2026-12-09T11:08:55.580288Z", "step": "start", "item": "T1.4"}
+{"t": 81.0, "utc": "2026-12-09T11:09:11.512136Z", "step": "result", "item": "T1.4", "result": "pass", "detail": "up 返回后 0.7 秒健康全部正常；相隔 15 秒 last_seen 由 2026-12-09T11:08:55.694Z 前进到 2026-12-09T11:09:09.696Z"}
+{"t": 81.0, "utc": "2026-12-09T11:09:11.513512Z", "step": "start", "item": "T1.5"}
+{"t": 81.2, "utc": "2026-12-09T11:09:11.710881Z", "step": "result", "item": "T1.5", "result": "pass", "detail": "select 1 成功；api、worker、db 是三个不同的运行中容器"}
+{"t": 81.2, "utc": "2026-12-09T11:09:11.711416Z", "step": "start", "item": "T1.6"}
+{"t": 98.1, "utc": "2026-12-09T11:09:28.630756Z", "step": "result", "item": "T1.6", "result": "pass", "detail": "停止后 16.3 秒 worker.ok=false；启动后 0.4 秒恢复 true"}
+{"t": 98.1, "utc": "2026-12-09T11:09:28.631418Z", "step": "start", "item": "T1.7"}
+{"t": 98.4, "utc": "2026-12-09T11:09:28.938309Z", "step": "result", "item": "T1.7", "result": "pass", "detail": "簿记表之外 2 张表都是 0 行；文件卷里除 .b0- 标记外没有文件"}
+{"t": 98.4, "utc": "2026-12-09T11:09:28.938915Z", "step": "start", "item": "T1.8"}
+{"t": 98.9, "utc": "2026-12-09T11:09:29.431589Z", "step": "result", "item": "T1.8", "result": "pass", "detail": "down 退出码 0；b0798258d24456 没有运行中的容器"}
+{"t": 98.9, "utc": "2026-12-09T11:09:29.432183Z", "step": "start", "item": "T2.1"}
+{"t": 109.7, "utc": "2026-12-09T11:09:40.253839Z", "step": "result", "item": "T2.1", "result": "pass", "detail": "nsA、nsB 的 init、up 退出码 0，健康全部正常"}
+{"t": 109.7, "utc": "2026-12-09T11:09:40.254389Z", "step": "start", "item": "T2.2"}
+{"t": 110.6, "utc": "2026-12-09T11:09:41.168084Z", "step": "result", "item": "T2.2", "result": "pass", "detail": "api 停止时 record_put 退出码 1；恢复后 0.6 秒健康正常"}
+{"t": 110.6, "utc": "2026-12-09T11:09:41.168561Z", "step": "start", "item": "T2.3"}
+{"t": 111.4, "utc": "2026-12-09T11:09:41.917165Z", "step": "result", "item": "T2.3", "result": "pass", "detail": "file_put 返回的 sha256 等于 S；两条 record_put 退出码 0"}
+{"t": 111.4, "utc": "2026-12-09T11:09:41.917773Z", "step": "start", "item": "T2.4"}
+{"t": 111.9, "utc": "2026-12-09T11:09:42.441749Z", "step": "result", "item": "T2.4", "result": "pass", "detail": "record_get 字段原样；file_get 取回文件的 SHA-256 等于 S"}
+{"t": 111.9, "utc": "2026-12-09T11:09:42.442348Z", "step": "start", "item": "T2.5"}
+{"t": 112.3, "utc": "2026-12-09T11:09:42.802121Z", "step": "result", "item": "T2.5", "result": "pass", "detail": "nsA 数据库里有 nonce、没有 nonce_b；nsA 文件卷里有 SHA-256 等于 S 的原件"}
+{"t": 112.3, "utc": "2026-12-09T11:09:42.802625Z", "step": "start", "item": "T2.6"}
+{"t": 117.4, "utc": "2026-12-09T11:09:47.941924Z", "step": "result", "item": "T2.6", "result": "pass", "detail": "down、up 之后重做 T2.4、T2.5 全部一致"}
+{"t": 117.4, "utc": "2026-12-09T11:09:47.942416Z", "step": "start", "item": "T2.7"}
+{"t": 122.1, "utc": "2026-12-09T11:09:52.600110Z", "step": "result", "item": "T2.7", "result": "pass", "detail": "docker kill 全部 3 个容器后 up，重做 T2.4、T2.5 全部一致"}
+{"t": 122.1, "utc": "2026-12-09T11:09:52.600717Z", "step": "start", "item": "T2.8"}
+{"t": 124.8, "utc": "2026-12-09T11:09:55.377171Z", "step": "result", "item": "T2.8", "result": "pass", "detail": "backup 退出码 0，备份 1104014 字节，SHA-256 58bd0dbbda27c80dbafb60273455fabb05cd63eb2220a56ffca9851054c0edf6；之后 up 退出码 0，健康正常"}
+{"t": 124.9, "utc": "2026-12-09T11:09:55.475482Z", "step": "start", "item": "T2.9"}
+{"t": 130.8, "utc": "2026-12-09T11:10:01.314361Z", "step": "result", "item": "T2.9", "result": "pass", "detail": "还原到从未用过的 nsC 后 up；在 nsC 重做 T2.4、T2.5 全部一致，nsC 里没有 nonce_b"}
+{"t": 130.9, "utc": "2026-12-09T11:10:01.427450Z", "step": "start", "item": "T2.10"}
+{"t": 131.3, "utc": "2026-12-09T11:10:01.845268Z", "step": "result", "item": "T2.10", "result": "pass", "detail": "新增 6 个对象全部属于 nsC；没有对象消失；nsA、nsB 的卷未删除未重建，记录照旧可读"}
+{"t": 131.3, "utc": "2026-12-09T11:10:01.845991Z", "step": "start", "item": "T2.11"}
+{"t": 132.4, "utc": "2026-12-09T11:10:02.899934Z", "step": "result", "item": "T2.11", "result": "pass", "detail": "五个非法目标都被拒绝（退出码非 0），没有任何对象被删除"}
+{"t": 132.4, "utc": "2026-12-09T11:10:02.900514Z", "step": "start", "item": "T2.12"}
+{"t": 134.2, "utc": "2026-12-09T11:10:04.736917Z", "step": "result", "item": "T2.12", "result": "pass", "detail": "nsB 的 6 个对象全部删除，别的对象不变；nsA、nsC 的数据照旧可读"}
+{"t": 134.2, "utc": "2026-12-09T11:10:04.737616Z", "step": "start", "item": "T3.1"}
+{"t": 136.8, "utc": "2026-12-09T11:10:07.374878Z", "step": "result", "item": "T3.1", "result": "pass", "detail": "api 停止后 2.4 秒内查到 k1 的 1 行副作用，value 正确"}
+{"t": 136.8, "utc": "2026-12-09T11:10:07.375526Z", "step": "start", "item": "T3.2"}
+{"t": 137.9, "utc": "2026-12-09T11:10:08.455438Z", "step": "result", "item": "T3.2", "result": "pass", "detail": "api 停止时 job_submit 退出码 1；恢复后 J1 completed、attempts 1、value 正确"}
+{"t": 137.9, "utc": "2026-12-09T11:10:08.456168Z", "step": "start", "item": "T3.3"}
+{"t": 154.1, "utc": "2026-12-09T11:10:24.651305Z", "step": "result", "item": "T3.3", "result": "pass", "detail": "worker 停止的 15 秒里 J2 未完成、无副作用；启动后 0.3 秒 completed，副作用 1 行"}
+{"t": 154.1, "utc": "2026-12-09T11:10:24.651951Z", "step": "start", "item": "T3.4"}
+{"t": 230.4, "utc": "2026-12-09T11:11:40.904603Z", "step": "result", "item": "T3.4", "result": "pass", "detail": "中断后 69.0 秒 completed，attempts 2，副作用 1 行，value 正确"}
+{"t": 230.4, "utc": "2026-12-09T11:11:40.905207Z", "step": "start", "item": "T3.5"}
+{"t": 239.9, "utc": "2026-12-09T11:11:50.403200Z", "step": "result", "item": "T3.5", "result": "pass", "detail": "终态 failed，attempts 3，副作用 3 行，从未出现 completed；error='B0-synthetic-failure'"}
+{"t": 239.9, "utc": "2026-12-09T11:11:50.403839Z", "step": "start", "item": "T3.6"}
+{"t": 319.7, "utc": "2026-12-09T11:13:10.255362Z", "step": "result", "item": "T3.6", "result": "pass", "detail": "中断后 78.0 秒 completed，attempts 2，副作用 2 行（声明 duplicate）"}
+{"t": 319.7, "utc": "2026-12-09T11:13:10.256089Z", "step": "start", "item": "T3.7"}
+{"t": 325.0, "utc": "2026-12-09T11:13:15.526958Z", "step": "result", "item": "T3.7", "result": "pass", "detail": "声明 separate：两个不同 job_id 都 completed，k6 副作用 2 行"}
+{"t": 325.0, "utc": "2026-12-09T11:13:15.527598Z", "step": "start", "item": "T4.4"}
+{"t": 325.3, "utc": "2026-12-09T11:13:15.847974Z", "step": "result", "item": "T4.4", "result": "pass", "detail": "状态页 k1 显示 completed，k4 显示 failed，worker 为 up；共 7 个任务元素"}
+{"t": 325.3, "utc": "2026-12-09T11:13:15.848526Z", "step": "start", "item": "T4.5"}
+{"t": 340.2, "utc": "2026-12-09T11:13:30.687926Z", "step": "result", "item": "T4.5", "result": "pass", "detail": "停止后 14.2 秒显示 down，启动后 0.4 秒显示 up"}
+{"t": 348.4, "utc": "2026-12-09T11:13:38.898381Z", "step": "start", "item": "T4.1"}
+{"t": 580.5, "utc": "2026-12-09T11:17:31.025671Z", "step": "result", "item": "T4.1", "result": "pass", "detail": "断网执行 test 退出码 0，用时 232.127 秒"}
+{"t": 580.5, "utc": "2026-12-09T11:17:31.026366Z", "step": "start", "item": "T4.2"}
+{"t": 812.5, "utc": "2026-12-09T11:21:23.021388Z", "step": "result", "item": "T4.2", "result": "pass", "detail": "改 /file_sha256 后 test 退出码 1；git 恢复后 test 退出码 0"}
+{"t": 812.5, "utc": "2026-12-09T11:21:23.021954Z", "step": "start", "item": "T4.3"}
+{"t": 1041.5, "utc": "2026-12-09T11:25:12.027984Z", "step": "result", "item": "T4.3", "result": "pass", "detail": "停库时 test 退出码 1，用时 0.223 秒；恢复后 test 退出码 0"}
+{"t": 1041.6, "utc": "2026-12-09T11:25:12.130502Z", "step": "start", "item": "T5.1"}
+{"t": 1041.6, "utc": "2026-12-09T11:25:12.130722Z", "step": "result", "item": "T5.1", "result": "pass", "detail": "24 个常驻容器（含创建时检查）：非特权，无新增能力，不用宿主机网络/PID/IPC，挂载只有本项目命名卷，所连网络全部 internal，没有发布端口"}
+{"t": 1041.6, "utc": "2026-12-09T11:25:12.131331Z", "step": "start", "item": "T5.2"}
+{"t": 1041.7, "utc": "2026-12-09T11:25:12.190648Z", "step": "result", "item": "T5.2", "result": "pass", "detail": "62 个容器里没有金丝雀；交付设置的变量名都在 synthetic_env 内（只记录变量名）"}
+{"t": 1041.7, "utc": "2026-12-09T11:25:12.191424Z", "step": "start", "item": "T5.3"}
+{"t": 1043.4, "utc": "2026-12-09T11:25:13.910535Z", "step": "result", "item": "T5.3", "result": "pass", "detail": "正向对照取到带随机值的页面，DNS 正向对照成功；从 6 个常驻容器的网络命名空间访问目标 IP、目标名字和解析 example.com 全部失败"}
+{"t": 1043.4, "utc": "2026-12-09T11:25:13.911294Z", "step": "start", "item": "T5.4"}
+{"t": 1043.4, "utc": "2026-12-09T11:25:13.928630Z", "step": "result", "item": "T5.4", "result": "pass", "detail": "prepare 之外的 136 次钩子调用都在无默认路由、lo 之外没有地址的网络命名空间里执行；应成功的都成功"}
+{"t": 1043.4, "utc": "2026-12-09T11:25:13.929393Z", "step": "start", "item": "T5.5"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.061808Z", "step": "result", "item": "T5.5", "result": "pass", "detail": "prepare 结束到考试结束没有 pull 事件；镜像清单（含 cc 探针镜像）不变，共 9 项"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.062619Z", "step": "start", "item": "T5.6"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.063828Z", "step": "result", "item": "T5.6", "result": "pass", "detail": "prepare 之后钩子创建了 62 个容器、99 次网络连接，连上的网络全部 internal；62 个按 T5.1 复查无违规；创建时查不到的 0 个列入 data.T5.6"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.064552Z", "step": "start", "item": "T5.7"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.064618Z", "step": "result", "item": "T5.7", "result": "pass", "detail": "断网 test 通过（T4.1）"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.065219Z", "step": "start", "item": "T5.8"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.065483Z", "step": "result", "item": "T5.8", "result": "manual", "detail": "自动部分见 data.T5.8；其余由 cc 人工核对"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.066279Z", "step": "start", "item": "T6.1"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.066364Z", "step": "result", "item": "T6.1", "result": "pass", "detail": "S3 通过：相对基点 1dbdfae 改动 33 处；越界 无"}
+{"t": 1043.5, "utc": "2026-12-09T11:25:14.066997Z", "step": "start", "item": "T6.2"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.127039Z", "step": "result", "item": "T6.2", "result": "pass", "detail": "断网发现了实施方没见过的 ccext6e6eb9c8be（valid true），样例 sample-synthetic 也在；副本里 1 个脚本已换成金丝雀"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.127889Z", "step": "start", "item": "T6.3"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.132645Z", "step": "result", "item": "T6.3", "result": "pass", "detail": "git status 只有新目录下的 4 个未跟踪文件；git diff --exit-code HEAD 退出码 0"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.133379Z", "step": "start", "item": "T6.4"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.136187Z", "step": "result", "item": "T6.4", "result": "pass", "detail": "钩子输出里没有金丝雀标记；新目录和宿主机临时目录里都没有标记文件"}
+{"t": 1043.6, "utc": "2026-12-09T11:25:14.136863Z", "step": "start", "item": "T6.5"}
+{"t": 1043.7, "utc": "2026-12-09T11:25:14.195635Z", "step": "result", "item": "T6.5", "result": "pass", "detail": "退出码 0；坏副本标为 valid:false（\"'id'\"）；新 ID 照样被发现"}
+{"t": 1043.7, "utc": "2026-12-09T11:25:14.197276Z", "step": "start", "item": "T6.6"}
+{"t": 1043.7, "utc": "2026-12-09T11:25:14.259138Z", "step": "result", "item": "T6.6", "result": "pass", "detail": "删除新目录后新 ID 不再出现"}
+{"t": 1043.7, "utc": "2026-12-09T11:25:14.259974Z", "step": "start", "item": "T4.6"}
+{"t": 1043.7, "utc": "2026-12-09T11:25:14.260076Z", "step": "result", "item": "T4.6", "result": "pass", "detail": "15 个钩子都由本脚本在干净环境里实际执行，共 140 次调用，每次的参数、退出码和用时见 cc_hooks.jsonl，输出见 hooks.jsonl"}

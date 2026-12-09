@@ -1,0 +1,4 @@
+{"utc": "2026-12-09T11:26:26.286443Z", "hook": "prepare", "values": {}, "rc": 0, "timed_out": false, "seconds": 57.637, "expect": "ok", "via": "HookSession"}
+{"utc": "2026-12-09T11:26:33.266355Z", "hook": "init", "values": {"ns": "b0fe8f18a43d69"}, "rc": 0, "timed_out": false, "seconds": 6.758, "expect": "ok", "via": "HookSession"}
+{"utc": "2026-12-09T11:26:34.409465Z", "hook": "up", "values": {"ns": "b0fe8f18a43d69"}, "rc": 0, "timed_out": false, "seconds": 1.143, "expect": "ok", "via": "HookSession"}
+{"utc": "2026-12-09T11:27:07.623102Z", "hook": "down", "values": {"ns": "b0fe8f18a43d69"}, "rc": 0, "timed_out": false, "seconds": 0.547, "expect": "ok", "via": "HookSession"}

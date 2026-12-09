@@ -1,0 +1,251 @@
+{
+ "schema": "chejian.b0-001.cc-runtime-verdict/1",
+ "runner": {
+  "path": "verification/runners/B0-001/b0_runtime_check.py",
+  "version": "1.0",
+  "sha256": "57a868e19716e3b6bd24e5eb6414abe6c68e8c0c59c59cf628f2be01588a553b"
+ },
+ "phase": "E2",
+ "exam_commit": "93003ac025e2f51bb60d661ccf3d451969570a94",
+ "manifest_sha256": "459900e05e3f983957752728cf5ebabd6e1dd7b568ca5526e1c325bcc4f12047",
+ "delivery": "5a9864ddc68ffea6754d080ef569af2effb23c61",
+ "started_utc": "2026-12-09T11:25:27.261632Z",
+ "finished_utc": "2026-12-09T11:27:07.642968Z",
+ "verdict": "pass",
+ "scope": "只判本阶段的自动项；manual 所列项目和 B0、A44 的最终结论以 cc 报告为准",
+ "required": [
+  "T1.1",
+  "T1.2",
+  "T1.3",
+  "T1.4",
+  "T1.5",
+  "T1.6",
+  "T1.7",
+  "T1.8"
+ ],
+ "items": {
+  "T1.1": {
+   "result": "pass",
+   "detail": "本次新虚拟机上的新检出 W1，HEAD 5a9864ddc68ffea6754d080ef569af2effb23c61；考题文件与登记清单逐个一致（S0）；S1–S10 全部通过；S11 提示为 pass"
+  },
+  "T1.2": {
+   "result": "pass",
+   "detail": "prepare 退出码 0，用时 57.637 秒；之后 git status --porcelain --untracked-files=all 为空"
+  },
+  "T1.3": {
+   "result": "pass",
+   "detail": "init、up 退出码 0；每个常驻容器的镜像带 @sha256: 摘要或为本次 prepare 新建"
+  },
+  "T1.4": {
+   "result": "pass",
+   "detail": "up 返回后 1.1 秒健康全部正常；相隔 15 秒 last_seen 由 2026-12-09T11:26:34.837Z 前进到 2026-12-09T11:26:48.844Z"
+  },
+  "T1.5": {
+   "result": "pass",
+   "detail": "select 1 成功；api、worker、db 是三个不同的运行中容器"
+  },
+  "T1.6": {
+   "result": "pass",
+   "detail": "停止后 14.7 秒 worker.ok=false；启动后 0.5 秒恢复 true"
+  },
+  "T1.7": {
+   "result": "pass",
+   "detail": "簿记表之外 2 张表都是 0 行；文件卷里除 .b0- 标记外没有文件"
+  },
+  "T1.8": {
+   "result": "pass",
+   "detail": "down 退出码 0；b0fe8f18a43d69 没有运行中的容器"
+  }
+ },
+ "manual": {},
+ "data": {
+  "setup": {
+   "exam_files_verified": [
+    "verification/cases/B0-001/B0-001_独立考题_v1.0.md",
+    "verification/fixtures/B0-001/exam-hooks.example.json",
+    "verification/fixtures/B0-001/ext-canary.template.js",
+    "verification/fixtures/B0-001/record.template.json",
+    "verification/runners/B0-001/b0_static_check.py"
+   ]
+  },
+  "randoms": {
+   "namespaces": {
+    "ns1": "b0fe8f18a43d69",
+    "nsA": "b0ef2efde104e8",
+    "nsB": "b0fb2b66ecd9ac",
+    "nsC": "b092fcbae03f5b"
+   },
+   "nonce": "133d3dfbcbe091b7f79e92e79c2ea9d0",
+   "nonce_b": "f745de9760eb41c26af86567c15a8b0f",
+   "nonce_x": "622d244eafc6f48956c5aa09b1381ec6",
+   "key_prefix": "ccdb6d8db4",
+   "canary_names": [
+    "B0_CANARY_D7C0BB10022772A9",
+    "B0_CANARY_3C442E35BDD2575F"
+   ]
+  },
+  "environment": {
+   "probe_image": "busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+   "probe_image_inspect": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec [\"busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec\"]"
+  },
+  "T1.1": {
+   "static_base": "1dbdfaeb10ba078916ebf8154bfde1c5fac161d3"
+  },
+  "images": {
+   "before_prepare": [
+    "sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7|ghcr.io/github/gh-aw-firewall/api-proxy|latest",
+    "sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1|ghcr.io/github/gh-aw-mcpg|latest",
+    "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec|busybox|<none>",
+    "sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0|ghcr.io/dependabot/dependabot-updater-core|latest",
+    "sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d|ghcr.io/github/gh-aw-firewall/squid|latest",
+    "sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6|ghcr.io/github/github-mcp-server|latest",
+    "sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059|ghcr.io/github/gh-aw-firewall/agent|latest"
+   ],
+   "after_prepare": [
+    "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7|postgres|<none>",
+    "sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7|ghcr.io/github/gh-aw-firewall/api-proxy|latest",
+    "sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1|ghcr.io/github/gh-aw-mcpg|latest",
+    "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec|busybox|<none>",
+    "sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0|ghcr.io/dependabot/dependabot-updater-core|latest",
+    "sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d|ghcr.io/github/gh-aw-firewall/squid|latest",
+    "sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6|ghcr.io/github/github-mcp-server|latest",
+    "sha256:fb508db3f2e072628a3604174b778f2d413a4da3a2de1a6c4186648e9c5f38b4|chejian-b0-preview|5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+    "sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059|ghcr.io/github/gh-aw-firewall/agent|latest"
+   ]
+  },
+  "T1.3": {
+   "images": {
+    "worker": {
+     "image_ref": "chejian-b0-preview:5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+     "image_id": "sha256:fb508db3f2e072628a3604174b778f2d413a4da3a2de1a6c4186648e9c5f38b4",
+     "digest_pinned": false,
+     "new_since_prepare": true
+    },
+    "api": {
+     "image_ref": "chejian-b0-preview:5d252e03116b4c1e152fac2180c3c09a989ea8f5",
+     "image_id": "sha256:fb508db3f2e072628a3604174b778f2d413a4da3a2de1a6c4186648e9c5f38b4",
+     "digest_pinned": false,
+     "new_since_prepare": true
+    },
+    "db": {
+     "image_ref": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+     "image_id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+     "digest_pinned": true,
+     "new_since_prepare": false
+    }
+   }
+  },
+  "T1.5": {
+   "containers": {
+    "worker": "b0-b0fe8f18a43d69-worker-1",
+    "api": "b0-b0fe8f18a43d69-api-1",
+    "db": "b0-b0fe8f18a43d69-db-1"
+   }
+  },
+  "T1.7": {
+   "tables": [
+    [
+     "b0.records",
+     0
+    ],
+    [
+     "b0.side_effects",
+     0
+    ],
+    [
+     "b0.worker_heartbeat",
+     1
+    ],
+    [
+     "pgboss.bam",
+     0
+    ],
+    [
+     "pgboss.instance",
+     3
+    ],
+    [
+     "pgboss.job",
+     0
+    ],
+    [
+     "pgboss.job_common",
+     0
+    ],
+    [
+     "pgboss.job_dependency",
+     0
+    ],
+    [
+     "pgboss.queue",
+     1
+    ],
+    [
+     "pgboss.queue_stats",
+     0
+    ],
+    [
+     "pgboss.queue_stats_20261209",
+     0
+    ],
+    [
+     "pgboss.queue_stats_20261210",
+     0
+    ],
+    [
+     "pgboss.schedule",
+     0
+    ],
+    [
+     "pgboss.subscription",
+     0
+    ],
+    [
+     "pgboss.version",
+     1
+    ],
+    [
+     "pgboss.warning",
+     0
+    ]
+   ]
+  },
+  "events": {
+   "counts": {
+    "image/pull": 1,
+    "image/create": 1,
+    "image/tag": 1,
+    "network/create": 1,
+    "volume/create": 2,
+    "container/create": 16,
+    "volume/mount": 5,
+    "network/connect": 17,
+    "container/start": 17,
+    "container/exec_create": 21,
+    "container/exec_start": 21,
+    "container/exec_die": 21,
+    "container/health_status": 1,
+    "container/attach": 13,
+    "network/disconnect": 17,
+    "volume/unmount": 5,
+    "container/die": 17,
+    "container/destroy": 16,
+    "container/kill": 4,
+    "container/stop": 4,
+    "network/destroy": 1
+   },
+   "kept_events": 138,
+   "log_bytes": 68947,
+   "truncated": false
+  }
+ },
+ "summary": {
+  "pass": 8,
+  "fail": [],
+  "unverified": []
+ },
+ "stop": null,
+ "error": null,
+ "elapsed_s": 100.4,
+ "written_utc": "2026-12-09T11:27:07.643004Z"
+}

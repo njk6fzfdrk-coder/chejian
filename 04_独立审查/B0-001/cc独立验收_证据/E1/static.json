@@ -1,0 +1,66 @@
+{
+  "exam": "B0-001 v1.0",
+  "head": "5a9864ddc68ffea6754d080ef569af2effb23c61",
+  "base": "1dbdfaeb10ba078916ebf8154bfde1c5fac161d3",
+  "extra_allow": [],
+  "results": [
+    {
+      "id": "S1",
+      "status": "pass",
+      "detail": "已审任务提交 8109244 是交付 5a9864d 的祖先"
+    },
+    {
+      "id": "S2",
+      "status": "pass",
+      "detail": "03_工程任务/B0-001/任务单_v1.0.md：SHA-256 4fd23eb7ed8a…，19381 字节"
+    },
+    {
+      "id": "S3",
+      "status": "pass",
+      "detail": "相对基点 1dbdfae 改动 33 处；越界 无"
+    },
+    {
+      "id": "S4",
+      "status": "pass",
+      "detail": "凭据或数据文件：无"
+    },
+    {
+      "id": "S5",
+      "status": "pass",
+      "detail": "基点 1dbdfae 的检查程序：退出码 0，Files checked: 79. Baselines present: 3. Findings: 0."
+    },
+    {
+      "id": "S6",
+      "status": "pass",
+      "detail": "system/infrastructure/b0/exam-hooks.json 结构完整"
+    },
+    {
+      "id": "S7",
+      "status": "pass",
+      "detail": "system/package-lock.json lockfileVersion=3"
+    },
+    {
+      "id": "S8",
+      "status": "pass",
+      "detail": "外部镜像均用摘要固定"
+    },
+    {
+      "id": "S9",
+      "status": "pass",
+      "detail": "容器配置危险项：无"
+    },
+    {
+      "id": "S10",
+      "status": "pass",
+      "detail": "宿主机路径：无"
+    },
+    {
+      "id": "S11",
+      "status": "pass",
+      "detail": "业务词（只作人工复核提示，不判不通过）：无"
+    }
+  ],
+  "verdict": "pass",
+  "failed": [],
+  "unverified": []
+}
