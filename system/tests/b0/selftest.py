@@ -197,24 +197,36 @@ def test_jobs(p, work, prefix):
 def test_extensions(p):
     root = TESTS / "extensions"
     sample = root / "sample-synthetic"
-    with tempfile.TemporaryDirectory(dir=root, prefix="devext") as staging:
-        copy = Path(staging)
+    def entries():
+        return {r["id"]: r for r in json.loads(hook("ext_discover", root).stdout)["extensions"]}
+
+    # The public case supplies an ASCII hex ID. tempfile's suffix alphabet
+    # also contains "_" and is therefore only suitable for a negative case.
+    identity = "devext" + secrets.token_hex(5)
+    copy = root / identity
+    copy.mkdir(mode=0o700)
+    try:
         shutil.copytree(sample, copy, dirs_exist_ok=True)
-        (copy / "extension.json").write_text(json.dumps({"id": copy.name}))
+        (copy / "extension.json").write_text(json.dumps({"id": identity}))
         (copy / "sample.mjs").write_text("throw new Error('metadata only')\n")
-        def entries():
-            return {r["id"]: r for r in json.loads(hook("ext_discover", root).stdout)["extensions"]}
         observed = entries()
-        require(observed[copy.name]["valid"] and observed[sample.name]["valid"], "new extension not discovered")
+        require(observed[identity]["valid"] and observed[sample.name]["valid"],
+                f"valid extension missing: {observed.get(identity)}")
+        with tempfile.TemporaryDirectory(dir=root, prefix="devext_") as invalid:
+            invalid_dir = Path(invalid)
+            (invalid_dir / "extension.json").write_text(json.dumps({"id": invalid_dir.name}))
+            require(not entries()[invalid_dir.name]["valid"], "invalid ID alphabet accepted")
         (copy / "extension.json").write_text("{}")
-        require(not entries()[copy.name]["valid"], "invalid extension accepted")
-    require(copy.name not in entries(), "removed extension still listed")
+        require(not entries()[identity]["valid"], "extension without ID accepted")
+    finally:
+        shutil.rmtree(copy)
+    require(identity not in entries(), "removed extension still listed")
     lock = json.loads(p.exec("worker", "node", "tests/b0/extension-lock.mjs").stdout)
     migration = (sample / "migrations/001.sql").read_text()
     probe = "BEGIN;\n" + migration + "\nINSERT INTO b0_ext_sample.probe VALUES ('sample'); SELECT value FROM b0_ext_sample.probe; ROLLBACK;"
     require(p.sql(probe) == "sample" and p.sql("SELECT to_regnamespace('b0_ext_sample') IS NULL") == "t",
             "isolated extension migration failed")
-    note("extension", discovery="add, reject malformed, remove", migration_rc=0, rollback_verified=True, **lock)
+    note("extension", discovered_id=identity, discovery="valid hex ID, reject underscore, reject missing ID, remove", migration_rc=0, rollback_verified=True, **lock)
 
 
 def inspect_project(p):
