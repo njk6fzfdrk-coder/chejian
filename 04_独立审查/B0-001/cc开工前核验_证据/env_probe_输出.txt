@@ -1,0 +1,40 @@
+time_utc 2026-12-09T06:29:30Z
+macos 27.2.1 build 26B131
+arch arm64
+cpu Apple M4
+mem_gib 24
+hv_support 1
+disk_gib total 460 free 105
+cmd docker none
+cmd podman none
+cmd colima none
+cmd lima none
+cmd limactl none
+cmd nerdctl none
+cmd container none
+cmd orb none
+cmd orbctl none
+cmd finch none
+cmd qemu-system-aarch64 none
+cmd vagrant none
+cmd multipass none
+cmd kubectl none
+app Docker none
+app OrbStack none
+app Podman Desktop none
+app Rancher Desktop none
+app UTM none
+app Multipass none
+app VMware Fusion none
+app Parallels Desktop none
+path /var/run/docker.sock none
+path ~/.docker/run/docker.sock none
+path ~/.colima none
+path ~/.lima none
+path ~/.orbstack none
+tool brew /opt/homebrew/bin/brew | Homebrew 7.0.6
+tool node ~/.local/bin/node | v26.8.1
+tool npm ~/.local/bin/npm | 11.19.0
+tool gh /opt/homebrew/bin/gh | gh version 2.100.0 (2026-09-03)
+tool git /usr/bin/git | git version 2.54.0 (Apple Git-157)
+tool python3 /usr/bin/python3 | Python 3.9.6

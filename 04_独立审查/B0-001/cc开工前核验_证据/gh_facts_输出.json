@@ -1,0 +1,105 @@
+{
+ "time": "2026-12-09T06:30:09Z",
+ "pr9": {
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "title": "B0-001｜通用底座开发与验证环境（任务方案 v1.0，待独立审查）",
+  "head": "8109244b72f7b6a34a813feeac2957dc5a1ab463",
+  "head_ref": "chatgpt/b0-001-task-v1",
+  "base": "66f29467afef39013b39c40ab66dbb7e2a02c39d",
+  "updated_at": "2026-12-09T05:46:18Z"
+ },
+ "main": {
+  "sha": "66f29467afef39013b39c40ab66dbb7e2a02c39d",
+  "protected": true,
+  "protection": {
+   "enabled": true,
+   "required_status_checks": {
+    "enforcement_level": "everyone",
+    "contexts": [
+     "repository-integrity"
+    ],
+    "checks": [
+     {
+      "context": "repository-integrity",
+      "app_id": 15368
+     }
+    ]
+   }
+  }
+ },
+ "pr9_comments": [
+  {
+   "id": 7541451249,
+   "user": "njk6fzfdrk-coder",
+   "created": "2026-12-09T05:30:59Z",
+   "updated": "2026-12-09T05:30:59Z",
+   "first_line": "## Claude 网页版｜B0-001 独立方向审查结论"
+  },
+  {
+   "id": 7541735283,
+   "user": "njk6fzfdrk-coder",
+   "created": "2026-12-09T05:46:18Z",
+   "updated": "2026-12-09T05:46:18Z",
+   "first_line": "## ChatGPT｜B0-001｜Claude 意见裁决与 cc 开工前核验入口"
+  }
+ ],
+ "pr9_reviews": 0,
+ "task_runs": [
+  {
+   "id": 48235570143,
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "name": "Repository integrity"
+  },
+  {
+   "id": 48235533202,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "name": "Repository integrity"
+  }
+ ],
+ "main_runs": [
+  {
+   "id": 48234799106,
+   "event": "push",
+   "conclusion": "success"
+  }
+ ],
+ "runs_total": 65,
+ "workflows": [
+  [
+   ".github/workflows/integrity.yml",
+   "active"
+  ]
+ ],
+ "actions/secrets": 0,
+ "actions/variables": 0,
+ "environments": 0,
+ "codespaces/secrets": 0,
+ "dependabot/secrets": 0,
+ "rulesets": [],
+ "codespaces_machines": [
+  [
+   "basicLinux32gb",
+   2,
+   8,
+   32
+  ],
+  [
+   "standardLinux32gb",
+   4,
+   16,
+   32
+  ]
+ ],
+ "devcontainers": 0,
+ "refs": [],
+ "token_scopes": [
+  "✓ Logged in to github.com account jw9263295-droid (keyring)",
+  "- Token scopes: 'gist', 'read:org', 'repo'"
+ ]
+}

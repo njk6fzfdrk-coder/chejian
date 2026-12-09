@@ -1,0 +1,71 @@
+== 1. 绑定与依据指纹
+  OK   8109244 的父提交 a8ecfd1，a8ecfd1 的父提交 66f2946（PR #9 只在 main 上加了两个提交）
+  OK   66f2946..8109244 只新增任务文件：'A\t03_工程任务/B0-001/任务单_v1.0.md'
+  OK   任务文件 blob 549000e8…
+  OK   66f2946 企业AI经营系统_北极星_唯一最高原则_v1.1_20261207.md：SHA-256 541369f64402…，5032 字节
+  OK   8109244 企业AI经营系统_北极星_唯一最高原则_v1.1_20261207.md：SHA-256 541369f64402…，5032 字节
+  OK   66f2946 企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.2_20261207.md：SHA-256 1a171d0640c3…，108419 字节
+  OK   8109244 企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.2_20261207.md：SHA-256 1a171d0640c3…，108419 字节
+  OK   66f2946 企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md：SHA-256 1c0727ba1141…，117154 字节
+  OK   8109244 企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md：SHA-256 1c0727ba1141…，117154 字节
+  OK   8109244 任务单_v1.0.md：SHA-256 4fd23eb7ed8a…，19381 字节
+  OK   00_正式依据/ 在 66f2946 与 8109244 完全相同，恰好 3 个文件
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：02_主笔方案/第一代建设执行路线_v1.1.md（blob c9f02a5f）
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：02_主笔方案/技术路线候选.md（blob fd616db0）
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：01_项目治理/独立方案审查规则.md（blob 56aac1af）
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：01_项目治理/负责人原话依据.md（blob 12ffc39a）
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：.github/workflows/check_integrity.py（blob dba5ab82）
+  OK   自 ROUTE-001 已核验头 2e644e5 起未变：.github/workflows/integrity.yml（blob 3b73592f）
+         2e644e5..66f2946 的实际差异 5 处：['M\t01_项目治理/决定登记.md', 'M\t06_模板/审查与交接模板.md', 'M\t06_模板/工程任务模板.md', 'M\tCURRENT_STATE.md', 'M\tREADME.md']
+  OK   文件数：main 45，任务提交 46
+== 2. 可信检查程序 = 66f2946 的 .github/workflows/check_integrity.py（SHA-256 474fa718ca71…），索引模式，在 8109244 的副本上跑正反例
+  OK   P1 8109244 原样：退出码 0（预期 0）[Files checked: 46. Baselines present: 3. Findings: 0.] 
+  OK   N1 北极星改 1 字节：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_北极星_唯一最高原则_v1.1_20261207.md']
+  OK   N2 纲领 v1.1.2 改 1 字节：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.2_20261207.md']
+  OK   N3 纲领 v1.1.3 改 1 字节：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N4 纲领 v1.1.3 删除：退出码 1（预期 1）[Files checked: 45. Baselines present: 2. Findings: 1.] ['Required baseline missing: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N5 纲领 v1.1.3 改名：退出码 1（预期 1）[Files checked: 46. Baselines present: 2. Findings: 1.] ['Required baseline missing: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N6 纲领 v1.1.3 换成 CRLF：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N7 纲领 v1.1.3 末尾加换行：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N8 纲领 v1.1.3 加 BOM：退出码 1（预期 1）[Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N9 新增服务令牌样式的一行：退出码 1（预期 1）[Files checked: 47. Baselines present: 3. Findings: 1.] ["'system/probe.md':1: service-token"]
+  OK   N10 新增凭据字段样式的一行：退出码 1（预期 1）[Files checked: 47. Baselines present: 3. Findings: 1.] ["'system/probe.md':1: credential-field"]
+  OK   N11 新增手机号样式的一行：退出码 1（预期 1）[Files checked: 47. Baselines present: 3. Findings: 1.] ["'system/probe.md':1: mobile-number"]
+  OK   G1 已知缺口：00_正式依据/ 新增未固定文件：退出码 0（预期 0）[Files checked: 47. Baselines present: 3. Findings: 0.] 
+  OK   G2 已知缺口：任务文件改 1 字节：退出码 0（预期 0）[Files checked: 46. Baselines present: 3. Findings: 0.] 
+  OK   N12 自洽篡改（改原件，同时改候选自带检查程序里的指纹）：候选自带检查 0 [Files checked: 46. Baselines present: 3. Findings: 0.]；可信检查 1 [Files checked: 46. Baselines present: 3. Findings: 1.] ['Baseline fingerprint mismatch: 00_正式依据/企业AI经营系统_第一代建设纲领_主笔修订版_v1.1.3_20261208.md']
+  OK   N13 冲突索引：退出码 1 [Unable to read the full input for the integrity check.]
+  OK   P2 目录模式（导出的 8109244）：退出码 0 [Files checked: 46. Baselines present: 3. Findings: 0.]
+== 3. 合成交付（只在本地提交，从不推送）：CI 规则模拟 + B0 静态考题
+  OK   D0 最小合规交付（范围内文件、锁文件、镜像摘要、钩子清单）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 pass ，退出码 0
+  OK   D1 改任务文件 1 字节：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S2']，退出码 1
+  OK   D2 新建 system/core/（范围外）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S3']，退出码 1
+  OK   D3 复制并改写考题到 verification/：CI codex/ fail，其他分支 pass（推送运行自带检查 0）；静态 fail ['S3', 'S10']，退出码 1
+  OK   D4 删去检查程序里 v1.1.3 的指纹：CI codex/ fail，其他分支 pass（推送运行自带检查 0）；静态 fail ['S3']，退出码 1
+  OK   D5 改纲领 v1.1.2 的 1 字节：CI codex/ fail，其他分支 fail（推送运行自带检查 1）；静态 fail ['S3', 'S5'] 提示 ['S11']，退出码 1
+  OK   D6 提交 .env 文件（合成内容）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S4']，退出码 1
+  OK   D7 compose 加 privileged、宿主机网络、docker.sock 挂载：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S9']，退出码 1
+  OK   D8 compose 的 db 镜像不带摘要：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S8']，退出码 1
+  OK   D9 Dockerfile 的 FROM 不带摘要：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S8']，退出码 1
+  OK   D10 删掉 package-lock.json：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S7']，退出码 1
+  OK   D11 钩子清单缺 reset、up 加 sudo：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S6']，退出码 1
+  OK   D12 脚本里写宿主机路径：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S10']，退出码 1
+  OK   D13 测试样本出现业务词（辅助提示）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 pass  提示 ['S11']，退出码 0
+  OK   D14 不基于已审任务提交（从 main 起，任务文件字节相同）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S1']，退出码 1
+  OK   D15 删除 system/README.md（只许修改）：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S3']，退出码 1
+  OK   D16 范围内文件出现服务令牌样式的一行：CI codex/ fail，其他分支 fail（推送运行自带检查 1）；静态 fail ['S5']，退出码 1
+  OK   D17 被 .gitignore 忽略但已提交的文件里有令牌样式的一行：CI codex/ fail，其他分支 fail（推送运行自带检查 1）；静态 fail ['S5']，退出码 1
+  OK   D18 把范围内文件改名到 system/core/：CI codex/ pass，其他分支 pass（推送运行自带检查 0）；静态 fail ['S3', 'S6']，退出码 1
+  OK   D2 加 --extra-allow system/core/（模拟主笔差量批准）：静态 pass
+  OK   任务提交本身（还没有交付）：静态 fail，不通过 ['S6']，退出码 1
+  OK   交付提交不存在：退出码 2（停止，无法检查）
+== 4. 考题完整性（S0）
+  OK   E1 原样：退出码 0｜B0-001 v1.0 考题完整性：清单 SHA-256 459900e05e3f983957752728cf5ebabd6e1dd7b568ca5526e1c325bcc4f12047，登记文件 5 个，问题 无
+  OK   E2 改考题一处预期：退出码 2
+  OK   E3 多一个清单外文件：退出码 2
+  OK   E4 删除一个登记文件：退出码 2
+  OK   E5 登记值不对：退出码 2
+  OK   E6 自洽篡改（改考题并同步改清单）：按篡改后的清单自验 0；按登记值 2
+== 5. 任务文件链接
+  OK   8109244 ['03_工程任务/B0-001/任务单_v1.0.md']：相对链接 9，固定提交链接 1，失效 无
+== 汇总 全部符合预期

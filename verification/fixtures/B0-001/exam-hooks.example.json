@@ -1,0 +1,54 @@
+{
+  "schema": "chejian.b0-001.exam-hooks/1",
+  "note": "示例。字段含义见 verification/cases/B0-001/B0-001_独立考题_v1.0.md 第 2 节；命令、路径、服务名由实施方按实际实现填写。",
+  "workdir": "system",
+  "commands": {
+    "prepare": ["sh", "infrastructure/b0/b0.sh", "prepare"],
+    "init": ["sh", "infrastructure/b0/b0.sh", "init", "{ns}"],
+    "up": ["sh", "infrastructure/b0/b0.sh", "up", "{ns}"],
+    "down": ["sh", "infrastructure/b0/b0.sh", "down", "{ns}"],
+    "reset": ["sh", "infrastructure/b0/b0.sh", "reset", "{ns}"],
+    "backup": ["sh", "infrastructure/b0/b0.sh", "backup", "{ns}", "{file}"],
+    "restore": ["sh", "infrastructure/b0/b0.sh", "restore", "{file}", "{ns}"],
+    "test": ["sh", "infrastructure/b0/b0.sh", "test", "{ns}"],
+    "file_put": ["sh", "infrastructure/b0/b0.sh", "file-put", "{ns}", "{file}"],
+    "file_get": ["sh", "infrastructure/b0/b0.sh", "file-get", "{ns}", "{ref}", "{out}"],
+    "record_put": ["sh", "infrastructure/b0/b0.sh", "record-put", "{ns}", "{file}"],
+    "record_get": ["sh", "infrastructure/b0/b0.sh", "record-get", "{ns}", "{id}"],
+    "job_submit": ["sh", "infrastructure/b0/b0.sh", "job-submit", "{ns}", "{kind}", "{key}", "{params}"],
+    "job_get": ["sh", "infrastructure/b0/b0.sh", "job-get", "{ns}", "{id}"],
+    "ext_discover": ["sh", "infrastructure/b0/b0.sh", "ext-discover", "{dir}"]
+  },
+  "runtime": {
+    "engine": "docker-compose",
+    "project": "b0-{ns}",
+    "compose_files": ["infrastructure/b0/compose.yaml"]
+  },
+  "services": {"api": "api", "worker": "worker", "db": "db"},
+  "endpoints": {
+    "health": "http://api:3000/api/b0/health",
+    "status_page": "http://api:3000/b0/status"
+  },
+  "observe": {
+    "db_user": "b0",
+    "database": "b0",
+    "side_effects_table": "b0_{ns}.side_effects",
+    "bookkeeping_tables": ["b0_{ns}.schema_migrations", "pgboss_{ns}.*"],
+    "file_volumes": ["b0-{ns}_files"]
+  },
+  "jobs": {
+    "max_attempts": 3,
+    "active_timeout_s": 60,
+    "retry_delay_s": 5,
+    "redelivery_effects": "duplicate",
+    "same_key_submit": "separate"
+  },
+  "test_mutation": {"file": "tests/b0/expectations.json", "pointer": "/synthetic_checksum"},
+  "ext": {
+    "root": "tests/b0/extensions",
+    "sample_dir": "tests/b0/extensions/sample-synthetic",
+    "manifest": "extension.json",
+    "id_pointer": "/id"
+  },
+  "synthetic_env": ["POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB", "DATABASE_URL", "B0_NAMESPACE"]
+}

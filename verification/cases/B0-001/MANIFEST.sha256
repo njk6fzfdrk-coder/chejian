@@ -1,0 +1,6 @@
+# B0-001 独立考题 v1.0 清单（cc）：SHA-256、两个空格、相对仓库根的路径
+530d8d3bd01db96a11a632c5fc80533a487dbb38a44a04b0a9a5937fc5cb9dbf  verification/cases/B0-001/B0-001_独立考题_v1.0.md
+6dd0e18b253e1aafe2ff8abf278b9f1c9bf4e0df79c681dbaf3a5e7daa2418e0  verification/fixtures/B0-001/exam-hooks.example.json
+41005feaffbc43b3daf70d31c08397e1cbd4c1edd36b803c30cdbf6b7c78e8b2  verification/fixtures/B0-001/ext-canary.template.js
+422c6848e330f3c21798cbd273c72a2b1a5fb1b2d85400003810ba5fe7c09515  verification/fixtures/B0-001/record.template.json
+9b6418492d23e26b76b95c737284b2dcf5b034a744a40e9e350397cf2df98ca2  verification/runners/B0-001/b0_static_check.py

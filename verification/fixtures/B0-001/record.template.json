@@ -1,0 +1,8 @@
+{
+  "b0_exam": "B0-001",
+  "kind": "synthetic-record",
+  "nonce": "__NONCE__",
+  "seq": 1,
+  "file_ref": "__FILE_REF__",
+  "note": "合成数据，无业务含义"
+}
