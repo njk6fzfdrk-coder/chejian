@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    pull_policy: never
+    environment:
+      POSTGRES_DB: b0
+      POSTGRES_USER: b0
+      POSTGRES_PASSWORD: b0
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "b0", "-d", "b0"]
+      interval: 2s
+      timeout: 3s
+      retries: 35
+  api:
+    image: ${B0_IMAGE:-chejian-b0-preview:local}
+    build:
+      context: ../..
+      dockerfile: infrastructure/b0/Dockerfile
+    pull_policy: never
+    environment:
+      DATABASE_URL: postgres://b0:b0@db:5432/b0
+    volumes:
+      - files:/b0-files
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    image: ${B0_IMAGE:-chejian-b0-preview:local}
+    build:
+      context: ../..
+      dockerfile: infrastructure/b0/Dockerfile
+    pull_policy: never
+    environment:
+      DATABASE_URL: postgres://b0:b0@db:5432/b0
+    command: ["node","apps/b0-preview/worker.mjs"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database:
+  files:
+networks:
+  default:
+    internal: true
