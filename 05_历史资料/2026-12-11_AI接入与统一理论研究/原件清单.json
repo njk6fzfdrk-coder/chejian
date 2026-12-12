@@ -1,0 +1,29 @@
+[
+  {
+    "file": "原始资料/ChatGPT-方案续接与模型配置-20261211-2029.md",
+    "original_filename": "ChatGPT-方案续接与模型配置-20261211-2029.md",
+    "bytes": 350134,
+    "lines": 6463,
+    "sha256": "dcda815daef024265f77c15a2b2fd0aca8f7d28b85e6785b3365f8286e483804",
+    "git_blob_sha1": "33fc767edcf49fee7b4f41c09943bf510ff95f90",
+    "description": "本轮 ChatGPT 讨论导出，含 Gemini 第一轮意见、Fable 5.2 多轮报告和主笔回应；导出未展开 Opus 附件，部分交互卡片可能缺失。"
+  },
+  {
+    "file": "原始资料/粘贴的文本 (1).txt",
+    "original_filename": "粘贴的文本 (1).txt",
+    "bytes": 27354,
+    "lines": 304,
+    "sha256": "4f31f076c5ad2523eae8e19153313d6b80644732337b9caeddc4b906ee5d9784",
+    "git_blob_sha1": "63adc9deb7e5e62a0a8b50d344f7cb78e1c89933",
+    "description": "负责人提供的 Claude Opus 5.5 第一轮研究原件。"
+  },
+  {
+    "file": "原始资料/粘贴的文本 (1)(1).txt",
+    "original_filename": "粘贴的文本 (1)(1).txt",
+    "bytes": 28474,
+    "lines": 218,
+    "sha256": "9d9077a2104739cc9edefaa57e62d875f7cd1205a7687d854a65a037a3221727",
+    "git_blob_sha1": "be84bd9347c406f0f692635ae9b5e3009582c15a",
+    "description": "负责人提供的 Gemini 统一理论反证研究原件；报告自述不是零上下文盲审。"
+  }
+]
